@@ -2,6 +2,7 @@
 
 [![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 [![make.fun rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/MXX-star24/spot-the-difference-game/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![make.fun reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/MXX-star24/spot-the-difference-game/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A polished browser spot-the-difference game built for the make.fun bounty:
