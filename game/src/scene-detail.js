@@ -701,6 +701,79 @@ window.SceneDetail = (function () {
     c.strokeStyle = "rgba(164,58,44,.55)"; c.lineWidth = 1.4;
     c.beginPath(); c.arc(260, 178, 61, 0, 7); c.stroke();
   }
+
+  /* ===== 美术专项: 电影级构图/笔触纹理/光影/收藏质感(8关,两图共用,差异在其上,坐标不变) ===== */
+  function cinematicArt(c, li, W, H) {
+    const palettes = [
+      ["rgba(46,111,90,", "rgba(255,214,150,", "rgba(24,64,52,"],   // 江南园林 青绿+暖阳
+      ["rgba(28,96,128,", "rgba(255,226,170,", "rgba(16,52,84,"],   // 南海渔港 海蓝+落日
+      ["rgba(120,52,44,", "rgba(255,196,110,", "rgba(40,26,54,"],    // 长安夜市 朱红+灯火
+      ["rgba(24,84,110,", "rgba(170,240,230,", "rgba(10,40,66,"],    // 东海龙宫 深海青光
+      ["rgba(90,120,160,", "rgba(255,240,214,", "rgba(44,62,96,"],   // 雪山小筑 冷蓝+炉火
+      ["rgba(150,96,52,", "rgba(255,222,160,", "rgba(74,48,28,"],    // 敦煌 矿物赭金
+      ["rgba(52,70,110,", "rgba(255,214,150,", "rgba(22,30,58,"],    // 苏州园林夜 月夜黛蓝
+      ["rgba(70,118,110,", "rgba(255,232,190,", "rgba(34,70,66,"]];  // 西湖断桥 青绿烟雨
+    const [wash, glow, shade] = palettes[li] || palettes[0];
+    // 1) 电影色温罩: 上暖下冷双渐变, 统一色调不压主体
+    let g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, glow + ".14)"); g.addColorStop(.45, wash + ".05)"); g.addColorStop(1, shade + ".16)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // 2) 主光源光晕(每关焦点偏移) + 斜射光束, 空间层次
+    const fx = W * (.38 + (li % 3) * .12), fy = H * .34;
+    g = c.createRadialGradient(fx, fy, 8, fx, fy, 300);
+    g.addColorStop(0, glow + ".30)"); g.addColorStop(.5, glow + ".10)"); g.addColorStop(1, glow + "0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.save(); c.globalCompositeOperation = "overlay";
+    [[fx - 150, .10], [fx + 30, .07]].forEach(([x, a]) => {
+      const lg = c.createLinearGradient(x, 0, x + 190, H);
+      lg.addColorStop(0, "rgba(255,244,200," + a + ")"); lg.addColorStop(1, "rgba(255,244,200,0)");
+      c.fillStyle = lg; c.beginPath();
+      c.moveTo(x, 0); c.lineTo(x + 74, 0); c.lineTo(x + 250, H); c.lineTo(x + 120, H); c.closePath(); c.fill(); });
+    c.restore();
+    // 3) 工笔笔触: 220道方向性短皴(种子确定,两图一致), 细腻不杂乱
+    c.lineCap = "round";
+    for (let i = 0; i < 220; i++) {
+      const x = 24 + rnd(li * 977 + i * 3) * (W - 48), y = 24 + rnd(li * 613 + i * 7) * (H - 48);
+      const len = 7 + rnd(i * 11 + li) * 20, ang = (li % 2 ? .5 : -.35) + (rnd(i * 13) - .5) * .7;
+      c.strokeStyle = (i % 3 ? shade : wash) + (0.05 + rnd(i * 17) * 0.09).toFixed(3) + ")";
+      c.lineWidth = .8 + rnd(i * 19) * 1.5;
+      c.beginPath(); c.moveTo(x, y);
+      c.quadraticCurveTo(x + Math.cos(ang) * len * .5, y + Math.sin(ang) * len * .5 - 2,
+        x + Math.cos(ang) * len, y + Math.sin(ang) * len); c.stroke(); }
+    // 4) 宣纸纤维 + 矿物颜料颗粒: 收藏品纸面质感
+    for (let i = 0; i < 260; i++) {
+      const x = rnd(li * 331 + i * 5) * W, y = rnd(li * 449 + i * 9) * H;
+      c.strokeStyle = "rgba(120,92,54," + (0.04 + rnd(i * 23) * 0.07).toFixed(3) + ")"; c.lineWidth = .7;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + 4 + rnd(i * 29) * 7, y + (rnd(i * 31) - .5) * 3); c.stroke(); }
+    for (let i = 0; i < 150; i++) {
+      const x = 20 + rnd(li * 701 + i * 3) * (W - 40), y = 20 + rnd(li * 809 + i * 7) * (H - 40);
+      ellipse(c, x, y, .8 + rnd(i * 37) * 1.7, .8 + rnd(i * 41) * 1.4,
+        (i % 4 ? glow : wash) + (0.10 + rnd(i * 43) * 0.20).toFixed(3) + ")"); }
+    // 5) 前景框景剪影(四角压暗+主题枝影), 电影纵深, 只贴边不遮中心差异
+    const corner = (x, y, sx, sy) => {
+      const cg = c.createRadialGradient(x, y, 4, x, y, 150);
+      cg.addColorStop(0, shade + ".34)"); cg.addColorStop(1, shade + "0)");
+      c.fillStyle = cg; c.fillRect(Math.min(x, x + sx * 150), Math.min(y, y + sy * 150), 150, 150);
+      c.strokeStyle = shade + ".42)"; c.lineCap = "round";
+      for (let i = 0; i < 7; i++) { c.lineWidth = 3.4 - i * .38;
+        c.beginPath(); c.moveTo(x, y + sy * i * 9);
+        c.quadraticCurveTo(x + sx * (44 + i * 13), y + sy * (16 + i * 7),
+          x + sx * (86 + i * 16), y + sy * (6 + i * 12)); c.stroke();
+        ellipse(c, x + sx * (70 + i * 15), y + sy * (10 + i * 11), 6.5 - i * .5, 3.4 - i * .2, wash + ".30)"); } };
+    corner(0, 0, 1, 1); corner(W, 0, -1, 1); corner(0, H, 1, -1); corner(W, H, -1, -1);
+    // 6) 地面/水面反光带 + 底部沉影, 主体立住
+    g = c.createLinearGradient(0, H * .72, 0, H);
+    g.addColorStop(0, glow + "0)"); g.addColorStop(.55, glow + ".10)"); g.addColorStop(1, shade + ".22)");
+    c.fillStyle = g; c.fillRect(0, H * .72, W, H * .28);
+    for (let i = 0; i < 26; i++) { const y = H * .76 + rnd(li * 101 + i * 3) * H * .2;
+      line(c, 40 + rnd(i * 47 + li) * (W - 160), y, 90 + rnd(i * 53 + li) * (W - 90), y,
+        glow + (0.10 + rnd(i * 59) * 0.16).toFixed(3) + ")", 1.3); }
+    // 7) 暗角收束 + 金箔微光边(装裱收藏感)
+    g = c.createRadialGradient(W / 2, H / 2, H * .42, W / 2, H / 2, W * .78);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, shade + ".30)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = "rgba(232,190,96,.55)"; c.lineWidth = 1.2; c.strokeRect(21, 21, W - 42, H - 42);
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
@@ -708,7 +781,7 @@ window.SceneDetail = (function () {
     if (levelIndex === 5) { dunhuangExtra(c, W, H); dunhuangMaster(c, W, H); }
     extraDensity(c, levelIndex, W, H);
     atmoFront(c, levelIndex, W, H);
-    masterGrade(c, levelIndex, W, H);
+    masterGrade(c, levelIndex, W, H); cinematicArt(c, levelIndex, W, H);
     densePattern(c, W, H);
     top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); sprintFinale(c, levelIndex, W, H); clarityFinale(c, levelIndex, W, H); } };
 })();
