@@ -2,7 +2,15 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spot the Difference — 找不同大挑战</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#1b2a4a,#3b2a63 55%,#7a2e5a);color:#fff;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 15% -10%,#2dd4bf55,transparent),radial-gradient(900px 600px at 90% 0,#f472b655,transparent),linear-gradient(160deg,#0f172a,#312e81 55%,#701a3d);color:#fff;min-height:100vh}
+#titleScreen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 420px at 50% 20%,#fbbf2444,transparent),linear-gradient(160deg,#0f172add,#312e81ee 60%,#701a3dee);backdrop-filter:blur(6px)}
+.titleCard{text-align:center;max-width:640px;padding:36px 28px;border:1px solid #ffffff33;border-radius:28px;background:#ffffff14;box-shadow:0 30px 80px #0008}
+.titleCard h1{font-size:clamp(38px,7vw,64px);background:linear-gradient(90deg,#fde68a,#f9a8d4,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.daily{display:inline-block;margin:10px;padding:8px 16px;border-radius:999px;background:#f59e0b;color:#451a03;font-weight:900}
+.ach{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px}.ach span{padding:7px 12px;border-radius:999px;background:#ffffff22;border:1px solid #ffffff33;font-size:13px}.ach span.on{background:#06d6a0;color:#063;font-weight:900}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);z-index:30;background:#111827;color:#fde68a;padding:13px 20px;border-radius:999px;font-weight:900;box-shadow:0 16px 40px #0009;transition:.35s}#toast.show{transform:translateX(-50%)}
+#trans{position:fixed;inset:0;z-index:15;display:none;align-items:center;justify-content:center;font-size:clamp(30px,6vw,54px);font-weight:1000;background:linear-gradient(120deg,#0f172acc,#312e81cc);animation:cardIn .4s}
+.panel{border:1px solid #ffffff2e;background:linear-gradient(180deg,#ffffff1f,#ffffff0d)}
 header{text-align:center;padding:18px 12px 6px}h1{margin:0;font-size:clamp(24px,4vw,40px);letter-spacing:.5px}.sub{opacity:.85;margin:6px 0 0}
 .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px;position:sticky;top:0;z-index:5;background:rgba(27,32,64,.82);backdrop-filter:blur(10px)}
 .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 16px;border-radius:999px;font-weight:700}
@@ -29,6 +37,8 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:
 @media(max-width:640px){header{padding-top:10px}.bar{gap:6px;padding:9px 6px}.pill{padding:6px 10px;font-size:13px}button{padding:9px 13px;font-size:14px}.wrap{gap:10px;padding:0 8px}.panel{padding:6px}canvas{width:min(96vw,520px)}#msg{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
+<div id="titleScreen"><div class="titleCard"><div class="daily" id="dailyBadge">📅 每日挑战</div><h1>Spot the Difference</h1><p>5 个世界 · 33 处不同 · 连击、成就、挑战模式<br>花园 → 海滩 → 夜空 → 海底 → 雪山</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 34px">▶ 开始探险</button><p style="opacity:.8">今日关卡顺序由日期决定，每天不一样</p></div></div>
+<div id="trans"></div><div id="toast"></div>
 <header><h1>🔍 Spot the Difference</h1><p class="sub">找不同大挑战 · 点击任意一张图里不一样的地方 · 点错扣分扣时间 · 开放大镜后移动鼠标/手指查看细节</p></header>
 <div class="bar">
 <span class="pill" id="level">关卡 1/5</span><span class="pill" id="found">找到 0/5</span>
@@ -213,6 +223,18 @@ function hud(){const L=LEVELS[li];
  $("prog").setAttribute("aria-valuenow",Math.round(found.size/L.diffs.length*100));
  const el=$("combo");el.textContent=`🔥 连击 ×${combo}`;el.classList.toggle("combo",combo>=2)}
 function msg(t){$("msg").textContent=t}
+/* 成就 + 每日挑战 */
+const ACH=[["first","👀 初露锋芒"],["combo3","🔥 三连击"],["perfect","🎯 完美命中"],["speed","⚡ 闪电眼"],["master","🏆 全关大师"]];
+let achGot=new Set(JSON.parse(localStorage.getItem("std-ach")||"[]"));
+function renderAch(){$("achBar").innerHTML=ACH.map(([k,n])=>`<span class="${achGot.has(k)?"on":""}">${achGot.has(k)?"✓":"🔒"} ${n}</span>`).join("")}
+function unlock(k){if(achGot.has(k))return;achGot.add(k);localStorage.setItem("std-ach",JSON.stringify([...achGot]));renderAch();
+ const t=$("toast");t.textContent="🏅 成就解锁："+ACH.find(a=>a[0]===k)[1];t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);sfx.win()}
+const today=new Date(),dailySeed=today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate();
+$("dailyBadge").textContent=`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%5].name}`;
+renderAch();
+$("playBtn").onclick=()=>{$("titleScreen").style.display="none";li=dailySeed%5;score=0;transition(()=>startLevel())};
+function transition(fn){const tr=$("trans");tr.textContent=LEVELS[li].name;tr.style.display="flex";
+ setTimeout(()=>{fn();setTimeout(()=>tr.style.display="none",450)},650)}
 
 /* ===== 3. 状态流转闭环 =====
    开局 startLevel / 点对 / 点错 / 提示 / 重开本关 / 超时重试 / 过关下一关 / 通关再来一局
@@ -229,7 +251,7 @@ function endLevel(win){if(locked)return;locked=true;lastWin=win;clearInterval(ti
  const L=LEVELS[li],bonus=win?left*5:0;if(win){score+=bonus;tally.time=bonus}
  const acc=clicks?Math.round(found.size/clicks*100):100;
  $("ovStats").innerHTML=`<div>找到<b>${found.size}/${L.diffs.length}</b></div><div>剩余时间<b>${Math.max(0,left)}s</b></div><div>最高连击<b>×${maxCombo}</b></div><div>命中率<b>${acc}%</b></div><div>基础分<b>+${tally.base}</b></div><div>连击奖励<b>+${tally.combo}</b></div><div>时间奖励<b>+${tally.time}</b></div><div>提示扣分<b>-${tally.hint}</b></div><div>点错扣分<b>-${tally.wrong}</b></div><div>本关得分<b>${score-levelStartScore}</b></div>`;
- win?sfx.win():sfx.lose();if(win)burst(W/2,120);
+ win?sfx.win():sfx.lose();if(win){burst(W/2,120);if(clicks===found.size)unlock("perfect");if(left>L.time*.5)unlock("speed");if(li===LEVELS.length-1)unlock("master")}
  if(win){const stars=left>L.time*.5?3:left>L.time*.25?2:1;
   $("ovTitle").textContent=li===LEVELS.length-1?"🏆 全部通关！":"🎉 过关！";
   $("ovStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
@@ -249,7 +271,7 @@ function click(cv,e){if(locked)return;const r=cv.getBoundingClientRect();
   ripples.push({x:d.x,y:d.y,t:performance.now(),col:"#06d6a0"});burst(d.x,d.y);
   floaters.push({x:d.x,y:d.y-d.h/2-8,text:"+"+(100+bonus),col:"#06d6a0",t:performance.now()});
   if(hintFx&&hintFx.i===i)hintFx=null;
-  sfx.find(combo);clearTimeout(comboTimer);
+  sfx.find(combo);unlock("first");if(combo>=3)unlock("combo3");clearTimeout(comboTimer);
   comboTimer=setTimeout(()=>{combo=0;hud()},4500);
   msg(combo>=2?`✅ 连击 x${combo}！+${100+bonus}`:"✅ 找到一处！+100");
   const sc=$("score");sc.classList.remove("pop");void sc.offsetWidth;sc.classList.add("pop");
@@ -269,7 +291,7 @@ $("hint").onclick=()=>{if(locked)return;const i=LEVELS[li].diffs.findIndex((d,j)
  sfx.hint();msg("💡 看右图闪烁的圈");hud()};
 $("restart").onclick=()=>retryLevel();
 $("ovBtn").onclick=()=>{$("ov").style.display="none";
- if(lastWin){if(li===LEVELS.length-1){li=0;score=0}else li++;startLevel()}
+ if(lastWin){if(li===LEVELS.length-1){li=0;score=0}else li++;transition(()=>startLevel())}
  else retryLevel()};
 $("levelSel").onchange=e=>{li=+e.target.value;score=0;startLevel();msg("🎯 自由选关："+LEVELS[li].name)};
 $("challenge").onclick=()=>{challenge=!challenge;$("challenge").setAttribute("aria-pressed",challenge);
