@@ -76,17 +76,17 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <circle cx="44" cy="144" r="3.5"/><circle cx="156" cy="162" r="3.5"/></g>
 <g stroke="rgba(90,30,20,.85)" stroke-width="3" stroke-linecap="round">
 <line x1="40" y1="146" x2="16" y2="322"/><line x1="158" y1="164" x2="184" y2="322"/><line x1="100" y1="302" x2="100" y2="330"/></g></svg>
-<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑<br>五幅画卷 · 三十三处异同 · 连珠、成就、挑战模式</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
+<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
 <div id="trans"></div><div id="toast"></div>
 <header><h1>水墨找不同</h1><p class="sub">江湖寻异图 · 点出两幅画卷不一样的地方 · 点错扣分扣时 · 放大镜可细看笔墨</p></header>
 <div class="bar">
-<span class="pill" id="level">关卡 1/5</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span>
+<span class="pill" id="level">关卡 1/8</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span>
 <span class="pill" id="time">⏱ 90s</span><span class="pill" id="score">⭐ 0</span>
 <button id="hint">💡 提示 (-30分)</button><span class="pill" id="combo" aria-label="连击">🔥 连击 ×0</span>
 <button class="ghost toggle" id="magnify" aria-pressed="false">🔍 放大镜</button>
 <button class="ghost" id="sound" aria-pressed="true">🔊 音效</button><button class="ghost" id="restart">↺ 重开本关</button>
 <select id="levelSel" aria-label="自由选关" style="border-radius:3px 13px 4px 14px;padding:9px 12px;font-family:inherit;font-weight:800;border:1.5px solid rgba(43,43,43,.55);background:rgba(255,252,240,.9);color:#2b2b2b">
-<option value="0">第1关 江南园林</option><option value="1">第2关 南海渔港</option><option value="2">第3关 长安夜市</option><option value="3">第4关 东海龙宫</option><option value="4">第5关 雪山小筑</option></select>
+<option value="0">第1关 江南园林</option><option value="1">第2关 南海渔港</option><option value="2">第3关 长安夜市</option><option value="3">第4关 东海龙宫</option><option value="4">第5关 雪山小筑</option><option value="5">第6关 敦煌莫高窟</option><option value="6">第7关 苏州园林夜</option><option value="7">第8关 西湖断桥</option></select>
 <button class="ghost toggle" id="challenge" aria-pressed="false">⚔️ 挑战模式</button>
 </div>
 <div id="timeBarWrap" aria-hidden="true"><div id="timeBar"></div></div>
@@ -95,7 +95,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <div class="panel"><h3>原 卷</h3><canvas id="a" width="520" height="380" tabindex="0" role="img" aria-label="原图。可用方向键移动准星，回车确认。"></canvas></div>
 <div class="panel"><h3>异 卷</h3><canvas id="b" width="520" height="380" tabindex="0" role="img" aria-label="找不同图。可用方向键移动准星，回车确认。"></canvas></div>
 </div><div id="msg" aria-live="polite">开始吧！</div>
-<footer>五幅画卷 · 江南园林 / 南海渔港 / 长安夜市 / 东海龙宫 / 雪山小筑 · 难度递增</footer>
+<footer>八幅画卷 · 江南园林 / 南海渔港 / 长安夜市 / 东海龙宫 / 雪山小筑 / 敦煌莫高窟 / 苏州园林夜 / 西湖断桥 · 五十七处异同 · 难度递增</footer>
 <div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">继续</button></div></div>
 <script src="src/scene-detail.js"></script>
 <script src="src/difficulty.js"></script>
@@ -184,8 +184,136 @@ D(372,341,72,26,(c,d,s)=>{rect(c,d.x-34,d.y-9,68,12,s==="a"?"#c0392b":"#27875c",
 D(200,120,56,30,(c,d,s)=>{if(s==="a")bird(c,d.x,d.y,"#345")}),
 D(262,272,30,30,(c,d,s)=>circle(c,d.x,d.y,13,s==="a"?"#2e9e5b":"#e63946")),
 D(452,180,40,40,(c,d,s)=>{if(s==="b")star(c,d.x,d.y,18,"#ffe66d")})
+]},
+{name:"🪷 敦煌莫高窟",time:65,bg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#e8d9b0");g.addColorStop(.55,"#dcb87e");g.addColorStop(.56,"#c9a05e");g.addColorStop(1,"#a87f42");c.fillStyle=g;c.fillRect(0,0,W,H);
+ // 莫高窟崖壁 + 三层佛龛 + 飞天壁画带 + 沙丘驼队剪影
+ rect(c,36,34,448,238,"#b98a52",6);rect(c,36,34,448,26,"#8a5f30",4);
+ for(let r=0;r<3;r++)for(let q=0;q<6;q++){const x=58+q*72,y=76+r*64;rect(c,x,y,52,50,"#6a4a2a",20);rect(c,x+6,y+8,40,42,"#e8cf9e",16);circle(c,x+26,y+24,10,"#c98a4a");rect(c,x+16,y+32,20,16,"#a33b2e",5)}
+ c.fillStyle="rgba(232,201,140,.9)";c.beginPath();c.moveTo(0,380);c.quadraticCurveTo(140,292,300,344);c.quadraticCurveTo(430,384,520,330);c.lineTo(520,380);c.fill();
+ c.strokeStyle="rgba(138,95,48,.7)";c.lineWidth=2;for(let i=0;i<5;i++){c.beginPath();c.moveTo(10,352+i*7);c.quadraticCurveTo(180,322+i*8,360,356+i*6);c.stroke()}},
+diffs:[
+D(96,92,64,44,(c,d,s)=>{ // 飞天飘带小色差：石青→黛绿，极接近
+ c.fillStyle=s==="a"?"#2e6f73":"#3d7a5f";c.beginPath();c.moveTo(d.x-30,d.y+8);
+ c.bezierCurveTo(d.x-8,d.y-22,d.x+14,d.y+18,d.x+30,d.y-10);c.lineTo(d.x+22,d.y+4);
+ c.bezierCurveTo(d.x+10,d.y+26,d.x-12,d.y-8,d.x-30,d.y+16);c.closePath();c.fill();
+ circle(c,d.x-24,d.y-2,8,"#e8b98a")}),
+D(202,140,44,52,(c,d,s)=>{ // 佛龛小像缺失
+ rect(c,d.x-20,d.y-24,40,48,"#6a4a2a",16);
+ if(s==="a"){circle(c,d.x,d.y-8,10,"#e8b98a");rect(c,d.x-11,d.y+2,22,18,"#b03a2e",5);circle(c,d.x,d.y-8,15,"rgba(240,192,96,.45)",false)}}),
+D(346,92,48,48,(c,d,s)=>{ // 壁画圆光小色差：赭金→土黄
+ circle(c,d.x,d.y,21,s==="a"?"#d9a441":"#c9a05e");circle(c,d.x,d.y,13,"#e8cf9e",false);circle(c,d.x,d.y-3,7,"#8a5f30",false)}),
+D(428,208,76,52,(c,d,s)=>{ // 藻井纹样缺一瓣
+ for(let i=0;i<8;i++){if(s==="b"&&i===3)continue;const a=i/8*Math.PI*2;
+  c.fillStyle=i%2?"#2e6f73":"#b03a2e";c.beginPath();
+  c.ellipse(d.x+Math.cos(a)*17,d.y+Math.sin(a)*15,10,5.5,a,0,7);c.fill()}
+ circle(c,d.x,d.y,8,"#d9a441")}),
+D(140,322,84,56,(c,d,s)=>{ // 骆驼方向微转：头朝向翻转
+ const dir=s==="a"?1:-1;c.fillStyle="#7a5230";
+ c.beginPath();c.ellipse(d.x,d.y,30,15,0,0,7);c.fill();
+ circle(c,d.x-12,d.y-15,10,"#7a5230",false);circle(c,d.x+10,d.y-15,10,"#7a5230",false);
+ c.strokeStyle="#7a5230";c.lineWidth=8;c.lineCap="round";c.beginPath();
+ c.moveTo(d.x+dir*26,d.y-6);c.quadraticCurveTo(d.x+dir*40,d.y-24,d.x+dir*44,d.y-34);c.stroke();
+ circle(c,d.x+dir*46,d.y-35,7,"#7a5230",false);
+ c.lineWidth=5;[-20,-8,12,22].forEach(dx=>{c.beginPath();c.moveTo(d.x+dx,d.y+10);c.lineTo(d.x+dx,d.y+27);c.stroke()})}),
+D(300,238,40,48,(c,d,s)=>{ // 供灯火苗缺失
+ rect(c,d.x-13,d.y+8,26,14,"#8a5f30",4);rect(c,d.x-3,d.y-4,6,14,"#6a4a2a",2);
+ if(s==="a"){c.fillStyle="#f0a03c";c.beginPath();c.moveTo(d.x,d.y-24);
+  c.quadraticCurveTo(d.x+8,d.y-10,d.x,d.y-4);c.quadraticCurveTo(d.x-8,d.y-10,d.x,d.y-24);c.fill()}}),
+D(452,316,64,64,(c,d,s)=>{ // 经幡一面小色差：蓝→青
+ const cols=["#2e5f8a","#f3ead8","#b03a2e","#2f6b4a","#d9a441"];
+ c.strokeStyle="#6a4a2a";c.lineWidth=3;c.beginPath();c.moveTo(d.x-30,d.y-26);c.quadraticCurveTo(d.x,d.y-14,d.x+30,d.y-26);c.stroke();
+ cols.forEach((col,i)=>{rect(c,d.x-28+i*13,d.y-22+Math.abs(i-2)*-2,11,20,s==="b"&&i===0?"#2e7a7a":col,1)})}),
+D(250,338,56,44,(c,d,s)=>{ // 九色鹿角纹缺一枝
+ c.fillStyle="#c98a4a";c.beginPath();c.ellipse(d.x,d.y+6,22,11,0,0,7);c.fill();
+ circle(c,d.x+24,d.y-8,8,"#c98a4a",false);
+ c.strokeStyle="#8a5f30";c.lineWidth=3;c.lineCap="round";
+ c.beginPath();c.moveTo(d.x+22,d.y-14);c.lineTo(d.x+16,d.y-26);c.stroke();
+ if(s==="a"){c.beginPath();c.moveTo(d.x+27,d.y-14);c.lineTo(d.x+30,d.y-27);c.stroke()}
+ c.lineWidth=4;[-14,12].forEach(dx=>{c.beginPath();c.moveTo(d.x+dx,d.y+14);c.lineTo(d.x+dx,d.y+26);c.stroke()});
+ circle(c,d.x-6,d.y+2,3,"#f3ead8",false);circle(c,d.x+6,d.y+8,3,"#f3ead8",false)})
+]},
+{name:"🌙 苏州园林夜",time:60,bg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#232b33");g.addColorStop(.58,"#2f3d42");g.addColorStop(.59,"#22383c");g.addColorStop(1,"#16262a");c.fillStyle=g;c.fillRect(0,0,W,H);
+ for(let i=0;i<46;i++)star(c,(i*97)%W,(i*41)%150,2.6,"rgba(246,239,221,.8)");
+ // 粉墙黛瓦 + 漏窗 + 月洞门 + 曲桥亭台 + 池塘荷叶
+ rect(c,0,120,190,130,"#e6ddc8",2);tri(c,95,124,230,44,"#33383a");
+ rect(c,330,108,190,142,"#ddd2ba",2);tri(c,425,112,230,46,"#2b2f31");
+ circle(c,262,196,52,"#1c2b30",false);c.strokeStyle="#e6ddc8";c.lineWidth=9;c.beginPath();c.arc(262,196,52,0,7);c.stroke();
+ rect(c,196,238,128,14,"#8a7a5c",4);for(let i=0;i<6;i++)rect(c,206+i*20,252,6,26,"#6a5a42",2);
+ c.strokeStyle="rgba(246,239,221,.35)";c.lineWidth=2;for(let i=0;i<8;i++){c.beginPath();c.arc(50+i*62,300+(i%3)*22,26,Math.PI*.15,Math.PI*.85);c.stroke()}},
+diffs:[
+D(84,178,56,64,(c,d,s)=>{ // 漏窗窗棂缺一格
+ rect(c,d.x-26,d.y-30,52,60,"#2b3338",4);c.strokeStyle="#e6ddc8";c.lineWidth=3;c.strokeRect(d.x-26,d.y-30,52,60);
+ c.lineWidth=2;[-13,0,13].forEach(dx=>{if(s==="b"&&dx===0)return;c.beginPath();c.moveTo(d.x+dx,d.y-30);c.lineTo(d.x+dx,d.y+30);c.stroke()});
+ [-15,0,15].forEach(dy=>{c.beginPath();c.moveTo(d.x-26,d.y+dy);c.lineTo(d.x+26,d.y+dy);c.stroke()})}),
+D(448,64,64,64,(c,d,s)=>{ // 月亮方向微转：月牙开口翻转
+ circle(c,d.x,d.y,27,"#f7ead1");circle(c,d.x+(s==="a"?13:-13),d.y-7,23,"#232b33",false)}),
+D(150,318,72,44,(c,d,s)=>{ // 灯笼倒影缺失
+ lanternGlow(c,d.x,d.y-58);c.strokeStyle="rgba(240,160,60,.75)";c.lineWidth=3;
+ if(s==="a")for(let i=0;i<4;i++){c.beginPath();c.moveTo(d.x-16+i*3,d.y-6+i*10);c.lineTo(d.x+16-i*3,d.y-6+i*10);c.stroke()}}),
+D(392,182,52,60,(c,d,s)=>{ // 石灯笼火光小色差
+ rect(c,d.x-7,d.y+6,14,26,"#9a958a",3);rect(c,d.x-17,d.y-18,34,26,"#b5b0a4",4);tri(c,d.x,d.y-18,46,18,"#8a8578");
+ circle(c,d.x,d.y-5,8,s==="a"?"#f0c060":"#e0a84e",false)}),
+D(286,322,76,44,(c,d,s)=>{ // 锦鲤方向微转
+ fish(c,d.x,d.y,.95,"#e4572e",s==="a"?1:-1)}),
+D(96,262,60,44,(c,d,s)=>{ // 荷花一瓣小色差
+ for(let i=-2;i<3;i++){c.fillStyle=s==="b"&&i===1?"#d98aa8":"#e8a8c0";c.beginPath();
+  c.ellipse(d.x+i*11,d.y-Math.abs(i)*-4,9,17,i*.35,0,7);c.fill()}
+ circle(c,d.x,d.y+6,7,"#d9a441");c.strokeStyle="#2f6b4a";c.lineWidth=4;c.beginPath();c.moveTo(d.x,d.y+12);c.lineTo(d.x,d.y+26);c.stroke()}),
+D(452,300,68,56,(c,d,s)=>{ // 垂柳一枝缺失
+ c.strokeStyle="rgba(95,150,110,.9)";c.lineWidth=3;c.lineCap="round";
+ for(let i=-3;i<4;i++){if(s==="b"&&i===1)continue;c.beginPath();
+  c.moveTo(d.x+i*8,d.y-26);c.quadraticCurveTo(d.x+i*13,d.y,d.x+i*10,d.y+26);c.stroke()}}),
+D(262,140,48,44,(c,d,s)=>{ // 茶壶蒸汽缺一缕
+ circle(c,d.x,d.y+8,15,"#7a4a3a");rect(c,d.x-6,d.y-10,12,7,"#5a3628",2);
+ c.strokeStyle="rgba(246,239,221,.85)";c.lineWidth=3;c.lineCap="round";
+ c.beginPath();c.moveTo(d.x-6,d.y-14);c.quadraticCurveTo(d.x-12,d.y-24,d.x-5,d.y-30);c.stroke();
+ if(s==="a"){c.beginPath();c.moveTo(d.x+7,d.y-14);c.quadraticCurveTo(d.x+13,d.y-24,d.x+6,d.y-30);c.stroke()}})
+]},
+{name:"🌉 西湖断桥",time:55,bg(c){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#d8e2da");g.addColorStop(.5,"#eef0e2");g.addColorStop(.51,"#7fa8a0");g.addColorStop(1,"#4a7a72");c.fillStyle=g;c.fillRect(0,0,W,H);
+ tri(c,90,196,300,150,"rgba(95,138,120,.75)");tri(c,430,196,320,170,"rgba(74,116,104,.8)");
+ tri(c,90,92,86,46,"#fdfaf0");tri(c,430,74,96,52,"#fdfaf0");
+ // 断桥石拱 + 湖面倒影 + 残雪 + 梅枝
+ c.fillStyle="#cbbfa4";c.beginPath();c.moveTo(40,286);c.quadraticCurveTo(260,226,480,286);c.lineTo(480,306);c.quadraticCurveTo(260,252,40,306);c.closePath();c.fill();
+ c.fillStyle="#4a7a72";c.beginPath();c.ellipse(160,302,52,20,0,0,7);c.fill();
+ c.beginPath();c.ellipse(360,302,52,20,0,0,7);c.fill();
+ for(let i=0;i<9;i++)rect(c,64+i*48,252-Math.sin(i/8*Math.PI)*26,7,26,"#a89878",2);
+ c.strokeStyle="rgba(246,239,221,.5)";c.lineWidth=2;for(let i=0;i<9;i++){c.beginPath();c.arc(44+i*56,332+(i%3)*14,24,Math.PI*.15,Math.PI*.85);c.stroke()}},
+diffs:[
+D(452,150,52,96,(c,d,s)=>{ // 雷峰塔一层窗光缺失
+ for(let i=0;i<4;i++){const w=44-i*7,y=d.y+34-i*22;rect(c,d.x-w/2,y-16,w,18,"#8a6a4a",3);tri(c,d.x,y-16,w+16,12,"#5a4630");
+  if(!(s==="b"&&i===2))rect(c,d.x-5,y-12,10,11,"#f0c060",2)}}),
+D(120,318,92,60,(c,d,s)=>{ // 乌篷船帆纹缺一道
+ c.fillStyle="#5a4630";c.beginPath();c.moveTo(d.x-42,d.y+14);c.lineTo(d.x+42,d.y+14);c.lineTo(d.x+28,d.y+28);c.lineTo(d.x-28,d.y+28);c.closePath();c.fill();
+ tri(c,d.x,d.y+12,64,58,"#e6ddc8");c.strokeStyle="#b09a72";c.lineWidth=3;
+ [-12,0,12].forEach(dy=>{if(s==="b"&&dy===0)return;c.beginPath();c.moveTo(d.x-22+Math.abs(dy),d.y+dy);c.lineTo(d.x+22-Math.abs(dy),d.y+dy);c.stroke()})}),
+D(262,238,56,52,(c,d,s)=>{ // 油纸伞小色差：黛青→湖蓝
+ c.fillStyle=s==="a"?"#2f5f6b":"#2f6b8a";c.beginPath();c.arc(d.x,d.y,27,Math.PI,0);c.closePath();c.fill();
+ c.strokeStyle="rgba(246,239,221,.7)";c.lineWidth=1.6;for(let i=-2;i<3;i++){c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+i*12,d.y-24+Math.abs(i)*4);c.stroke()}
+ c.strokeStyle="#6a4a2a";c.lineWidth=3;c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x,d.y+24);c.stroke()}),
+D(366,330,64,44,(c,d,s)=>{ // 荷叶缺口纹样
+ c.fillStyle="#3d7a5f";c.beginPath();c.ellipse(d.x,d.y,30,16,0,0,7);c.fill();
+ if(s==="a"){c.fillStyle="#4a7a72";c.beginPath();c.moveTo(d.x+8,d.y);c.lineTo(d.x+30,d.y-12);c.lineTo(d.x+30,d.y+8);c.closePath();c.fill()}
+ c.strokeStyle="rgba(246,239,221,.55)";c.lineWidth=1.6;for(let i=-2;i<3;i++){c.beginPath();c.moveTo(d.x,d.y);c.lineTo(d.x+i*12,d.y-12+Math.abs(i)*3);c.stroke()}}),
+D(180,96,84,52,(c,d,s)=>{ // 仙鹤翅膀方向微转
+ const dir=s==="a"?1:-1;c.fillStyle="#fdfaf0";c.beginPath();c.ellipse(d.x,d.y,24,10,-.2*dir,0,7);c.fill();
+ c.beginPath();c.moveTo(d.x-6,d.y-4);c.quadraticCurveTo(d.x-30*dir,d.y-30,d.x-44*dir,d.y-26);
+ c.quadraticCurveTo(d.x-24*dir,d.y-8,d.x+4,d.y+2);c.closePath();c.fill();
+ circle(c,d.x+26,d.y-12,7,"#fdfaf0",false);circle(c,d.x+26,d.y-17,3.4,"#b03a2e",false);
+ c.strokeStyle="#333";c.lineWidth=2.4;c.beginPath();c.moveTo(d.x+32,d.y-12);c.lineTo(d.x+44,d.y-9);c.stroke()}),
+D(160,302,72,36,(c,d,s)=>{ // 桥拱倒影缺一段
+ c.strokeStyle="rgba(203,191,164,.85)";c.lineWidth=5;c.beginPath();
+ if(s==="a")c.ellipse(d.x,d.y,34,13,0,Math.PI*.08,Math.PI*.92);
+ else c.ellipse(d.x,d.y,34,13,0,Math.PI*.08,Math.PI*.55);c.stroke()}),
+D(66,64,72,64,(c,d,s)=>{ // 梅花少一朵
+ c.strokeStyle="#4a3628";c.lineWidth=5;c.lineCap="round";c.beginPath();
+ c.moveTo(d.x-32,d.y+28);c.quadraticCurveTo(d.x-6,d.y+2,d.x+28,d.y-24);c.stroke();
+ [[-18,14],[2,-2],[20,-18],[-4,20]].forEach(([dx,dy],i)=>{if(s==="b"&&i===2)return;flower(c,d.x+dx,d.y+dy,"#e8a8c0")})}),
+D(330,120,64,52,(c,d,s)=>{ // 远山雪帽小色差/大小微变
+ tri(c,d.x,d.y+22,62,48,"rgba(95,138,120,.9)");
+ tri(c,d.x,d.y-6,s==="a"?30:22,s==="a"?24:18,"#fdfaf0")})
 ]}
 ];
+function lanternGlow(c,x,y){const g=c.createRadialGradient(x,y,3,x,y,42);g.addColorStop(0,"rgba(240,192,96,.85)");g.addColorStop(1,"rgba(240,192,96,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,42,0,7);c.fill();circle(c,x,y,13,"#c73e2e");c.strokeStyle="rgba(253,246,227,.7)";c.lineWidth=1.4;c.beginPath();c.ellipse(x,y,6,13,0,0,7);c.stroke()}
 // 长条/偏心物体判定形状（与同一份几何数据绑定）
 LEVELS[0].diffs[2].hit={type:"rect"};                       // 烟囱
 LEVELS[1].diffs[0].hit={type:"points",points:[{dx:-50,dy:18,w:70,h:44},{dx:0,dy:0,w:80,h:60},{dx:50,dy:18,w:70,h:44},{dx:0,dy:52,w:24,h:64}]}; // 遮阳伞偏心
@@ -193,6 +321,10 @@ LEVELS[2].diffs[6].hit={type:"rect"};                       // 汽车
 LEVELS[3].diffs[2].hit={type:"points",points:[{dx:0,dy:-36,w:64,h:64},{dx:-24,dy:16,w:28,h:72},{dx:0,dy:20,w:28,h:80},{dx:24,dy:16,w:28,h:72}]}; // 水母触手
 LEVELS[4].diffs[4].hit={type:"rect"};                       // 雪橇
 LEVELS[1].diffs[1].hit={type:"points",points:[{dx:-22,dy:-6,w:58,h:52},{dx:9,dy:24,w:70,h:20}]}; // 帆船
+LEVELS[5].diffs[4].hit={type:"points",points:[{dx:0,dy:0,w:84,h:44},{dx:40,dy:-30,w:36,h:36},{dx:-40,dy:-30,w:36,h:36}]}; // 骆驼头
+LEVELS[6].diffs[2].hit={type:"points",points:[{dx:0,dy:0,w:72,h:44},{dx:0,dy:-58,w:44,h:44}]}; // 灯笼+倒影
+LEVELS[7].diffs[0].hit={type:"rect"}; // 雷峰塔
+LEVELS[7].diffs[4].hit={type:"points",points:[{dx:0,dy:0,w:64,h:36},{dx:-36,dy:-18,w:40,h:36},{dx:36,dy:-18,w:40,h:36}]}; // 仙鹤翅
 /* ===== 2. 渲染与临时特效解耦 =====
    常驻层：离屏 baseA/baseB，只在开局/找到时重绘（背景+差异+已找到标记+纹理）。
    特效层：rAF 每帧把常驻层贴到可见画布，再叠提示圈/波纹/飘字/彩纸/准星/放大镜。
@@ -307,9 +439,9 @@ function renderAch(){$("achBar").innerHTML=ACH.map(([k,n])=>`<span class="${achG
 function unlock(k){if(achGot.has(k))return;achGot.add(k);localStorage.setItem("std-ach",JSON.stringify([...achGot]));renderAch();
  const t=$("toast");t.textContent="🏅 成就解锁："+ACH.find(a=>a[0]===k)[1];t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);sfx.win()}
 const today=new Date(),dailySeed=today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate();
-$("dailyBadge").textContent=`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%5].name}`;
+$("dailyBadge").textContent=`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%LEVELS.length].name}`;
 renderAch();
-$("playBtn").onclick=()=>{$("titleScreen").style.display="none";li=dailySeed%5;score=0;transition(()=>startLevel())};
+$("playBtn").onclick=()=>{$("titleScreen").style.display="none";li=dailySeed%LEVELS.length;score=0;transition(()=>startLevel())};
 function transition(fn){const tr=$("trans");tr.textContent=LEVELS[li].name;tr.style.display="flex";
  setTimeout(()=>{fn();setTimeout(()=>tr.style.display="none",450)},650)}
 
