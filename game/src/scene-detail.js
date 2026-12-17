@@ -559,6 +559,48 @@ window.SceneDetail = (function () {
       ellipse(c, 18 + rnd(i * 17 + 4) * (W - 36), 296 + rnd(i * 17 + 5) * 76,
         1.6, 1.1, "rgba(255,236,180," + (.35 + rnd(i) * .45) + ")");
   }
+  /* ===== 前50冲刺层: 构图焦点/金箔框/色彩统一(两图共用, 差异在其上) ===== */
+  function top50Polish(c, li, W, H) {
+    const p = PAL[li] || PAL[0];
+    // 中心焦点光: 画面中央柔光, 引导视线(封面关更强)
+    let g = c.createRadialGradient(W/2, H*.46, 30, W/2, H*.46, H*.72);
+    g.addColorStop(0, p[0] + (li === 5 ? ".22)" : ".14)")); g.addColorStop(1, p[0] + "0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // 色彩统一罩: 暖金薄罩压住杂色, 工笔重彩感
+    c.fillStyle = "rgba(217,164,65,.05)"; c.fillRect(0, 0, W, H);
+    // 对比塑形: 上亮下沉, 主体跳出
+    g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "rgba(255,250,230,.10)"); g.addColorStop(.5, "rgba(255,250,230,0)");
+    g.addColorStop(1, "rgba(40,28,14,.14)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // 金箔画框: 双金线+四边金点连续纹(装裱完成度, 缩略图可见)
+    c.strokeStyle = "rgba(217,164,65,.85)"; c.lineWidth = 3; c.strokeRect(3, 3, W - 6, H - 6);
+    c.strokeStyle = "rgba(138,95,48,.7)"; c.lineWidth = 1.4; c.strokeRect(9, 9, W - 18, H - 18);
+    c.fillStyle = "rgba(255,236,180,.9)";
+    for (let x = 22; x < W - 12; x += 26) { c.beginPath(); c.arc(x, 6, 1.9, 0, 7); c.fill();
+      c.beginPath(); c.arc(x, H - 6, 1.9, 0, 7); c.fill(); }
+    for (let y = 22; y < H - 12; y += 26) { c.beginPath(); c.arc(6, y, 1.9, 0, 7); c.fill();
+      c.beginPath(); c.arc(W - 6, y, 1.9, 0, 7); c.fill(); }
+    // 四角金莲角饰(放大, 第一眼精致)
+    [[24, 24, 1, 1], [W - 24, 24, -1, 1], [24, H - 24, 1, -1], [W - 24, H - 24, -1, -1]]
+      .forEach(([x, y, fx, fy]) => {
+        for (let i = -1; i < 2; i++) {
+          c.fillStyle = i ? "rgba(199,62,46,.75)" : "rgba(217,164,65,.9)";
+          c.beginPath();
+          c.ellipse(x + fx * i * 9, y + fy * (i ? 5 : 0), 8, 4.4, fx * fy * i * .55, 0, 7); c.fill(); }
+        ellipse(c, x, y, 3.4, 3.4, "#fff3cf"); });
+    if (li === 5) { // 封面关: 中央大龛金辉+顶部藻井光晕再强化
+      g = c.createRadialGradient(260, 178, 8, 260, 178, 118);
+      g.addColorStop(0, "rgba(255,226,160,.30)"); g.addColorStop(1, "rgba(255,226,160,0)");
+      c.fillStyle = g; c.fillRect(130, 50, 260, 260);
+      g = c.createRadialGradient(260, 40, 4, 260, 40, 86);
+      g.addColorStop(0, "rgba(255,240,205,.4)"); g.addColorStop(1, "rgba(255,240,205,0)");
+      c.fillStyle = g; c.fillRect(170, 0, 180, 110);
+      // 崖壁矿物色再润: 石青石绿薄罩分带
+      c.fillStyle = "rgba(46,111,115,.07)"; c.fillRect(38, 66, 444, 64);
+      c.fillStyle = "rgba(95,150,110,.06)"; c.fillRect(38, 130, 444, 64);
+      c.fillStyle = "rgba(199,62,46,.05)"; c.fillRect(38, 194, 444, 66); }
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
@@ -567,5 +609,6 @@ window.SceneDetail = (function () {
     extraDensity(c, levelIndex, W, H);
     atmoFront(c, levelIndex, W, H);
     masterGrade(c, levelIndex, W, H);
-    densePattern(c, W, H); } };
+    densePattern(c, W, H);
+    top50Polish(c, levelIndex, W, H); } };
 })();
