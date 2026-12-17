@@ -1,11 +1,46 @@
 "use strict";
-/* scene-detail.js — 五个场景的统一前景细节层
-   两张图共用同一份细节（不制造假差异），让场景值得细看、双图风格统一。
-   在差异元素之前绘制，绝不遮挡差异。 */
+/* scene-detail.js — 中国古典风细节层：青绿山水 / 工笔重彩 / 古典纹样
+   江南园林(窗棂·竹影·太湖石) 南海渔港(渔灯·云纹浪) 长安夜市(红灯笼·牌楼)
+   东海龙宫(祥云·珊瑚) 雪山小筑(松枝·红墙)。两图共用同一份，不造假差异；
+   在差异元素之前绘制，避开差异热区，绝不遮挡。 */
 window.SceneDetail = (function () {
   function rnd(seed) { const x = Math.sin(seed * 127.1) * 43758.5453; return x - Math.floor(x); }
   function ellipse(c, x, y, rx, ry, col) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); }
   function line(c, x1, y1, x2, y2, col, w) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  // 古典纹样工具：祥云 / 灯笼 / 窗棂 / 竹影 / 回纹
+  function xiangyun(c, x, y, s, col) { c.strokeStyle = col; c.lineWidth = 2.4 * s; c.lineCap = "round";
+    c.beginPath(); c.arc(x, y, 11 * s, Math.PI * .9, Math.PI * 2.5); c.stroke();
+    c.beginPath(); c.arc(x + 17 * s, y + 3 * s, 7.5 * s, Math.PI * 1.1, Math.PI * 2.7); c.stroke();
+    c.beginPath(); c.moveTo(x - 11 * s, y + 6 * s); c.quadraticCurveTo(x + 4 * s, y + 12 * s, x + 26 * s, y + 9 * s); c.stroke(); }
+  function lantern(c, x, y, s) { line(c, x, y - 26 * s, x, y - 13 * s, "#4a3a2a", 2);
+    ellipse(c, x, y, 15 * s, 13 * s, "#c73e2e");
+    c.strokeStyle = "rgba(253,246,227,.65)"; c.lineWidth = 1.4;
+    [-8, 0, 8].forEach(dx => { c.beginPath(); c.ellipse(x, y, Math.abs(dx) * s + 3, 13 * s, 0, 0, 7); c.stroke(); });
+    c.fillStyle = "#b07d3c"; c.fillRect(x - 6 * s, y - 16 * s, 12 * s, 4 * s); c.fillRect(x - 6 * s, y + 12 * s, 12 * s, 4 * s);
+    line(c, x, y + 16 * s, x, y + 27 * s, "#b03a2e", 2.4); }
+  function lattice(c, x, y, w, h) { c.strokeStyle = "rgba(58,44,30,.85)"; c.lineWidth = 3; c.strokeRect(x, y, w, h);
+    c.lineWidth = 1.8; for (let i = 1; i < 4; i++) line(c, x + w * i / 4, y, x + w * i / 4, y + h, "rgba(58,44,30,.7)", 1.8);
+    for (let i = 1; i < 3; i++) line(c, x, y + h * i / 3, x + w, y + h * i / 3, "rgba(58,44,30,.7)", 1.8); }
+  function bamboo(c, x, y, s) { for (let i = 0; i < 3; i++) { const bx = x + i * 13 * s;
+      line(c, bx, y, bx + 4 * s, y - 92 * s, "rgba(47,95,74,.9)", 4.5 * s);
+      for (let j = 0; j < 4; j++) { const ly = y - (30 + j * 19) * s;
+        ellipse(c, bx + (j % 2 ? 12 : -9) * s, ly, 11 * s, 3.4 * s, "rgba(61,107,79,.85)"); } } }
+  function papercutBird(c, x, y, s) { // 红色剪纸花鸟：实心剪影 + 镂空眼/羽纹
+    c.fillStyle = "#b03a2e";
+    c.beginPath(); c.ellipse(x, y, 16 * s, 10 * s, -.35, 0, 7); c.fill();
+    c.beginPath(); c.arc(x + 14 * s, y - 8 * s, 7 * s, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(x + 20 * s, y - 8 * s); c.lineTo(x + 29 * s, y - 5 * s); c.lineTo(x + 20 * s, y - 3 * s); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(x - 13 * s, y + 2 * s); c.lineTo(x - 30 * s, y + 12 * s); c.lineTo(x - 24 * s, y + 14 * s);
+    c.lineTo(x - 28 * s, y + 18 * s); c.lineTo(x - 10 * s, y + 9 * s); c.closePath(); c.fill();
+    c.fillStyle = "#f3ead8"; c.beginPath(); c.arc(x + 16 * s, y - 10 * s, 1.9 * s, 0, 7); c.fill();
+    c.strokeStyle = "#f3ead8"; c.lineWidth = 1.7 * s;
+    c.beginPath(); c.arc(x - 1 * s, y, 8 * s, Math.PI * .15, Math.PI * .95); c.stroke();
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; // 剪纸小花
+      ellipse(c, x + 24 * s + Math.cos(a) * 5 * s, y + 14 * s + Math.sin(a) * 5 * s, 4 * s, 2.6 * s, "#b03a2e"); }
+    ellipse(c, x + 24 * s, y + 14 * s, 2 * s, 2 * s, "#f3ead8"); }
+  function huiwen(c, x, y, s, col) { c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath();
+    c.moveTo(x, y + 14 * s); c.lineTo(x, y); c.lineTo(x + 14 * s, y); c.lineTo(x + 14 * s, y + 10 * s);
+    c.lineTo(x + 5 * s, y + 10 * s); c.lineTo(x + 5 * s, y + 5 * s); c.lineTo(x + 10 * s, y + 5 * s); c.stroke(); }
 
   function garden(c, W, H) {
     // 石板小路 + 木栅栏 + 蝴蝶 + 草丛花点
@@ -20,7 +55,16 @@ window.SceneDetail = (function () {
       ellipse(c, x - 6, y + 7, 7, 5, col); ellipse(c, x + 6, y + 7, 7, 5, col);
       line(c, x, y - 5, x, y + 9, "#333", 3);
     });
-    for (let i = 0; i < 26; i++) ellipse(c, rnd(i + 7) * W, 322 + rnd(i + 40) * 52, 3.2, 3.2, ["#fff", "#ffd166", "#ff8fab"][i % 3]);
+    for (let i = 0; i < 26; i++) ellipse(c, rnd(i + 7) * W, 322 + rnd(i + 40) * 52, 3.2, 3.2, ["#fdf6e3", "#b07d3c", "#c73e2e"][i % 3]);
+    // 江南园林：白墙窗棂 + 竹影 + 太湖石 + 祥云（边缘绘制，避差异）
+    c.fillStyle = "rgba(246,239,221,.92)"; c.fillRect(0, 196, 58, 96);
+    lattice(c, 9, 212, 40, 58);
+    bamboo(c, 468, 292, .92);
+    ellipse(c, 102, 288, 20, 27, "rgba(120,128,118,.9)"); ellipse(c, 114, 302, 14, 18, "rgba(102,112,102,.9)");
+    ellipse(c, 97, 279, 5, 7, "rgba(243,234,216,.8)"); ellipse(c, 110, 294, 4, 5.5, "rgba(243,234,216,.8)");
+    xiangyun(c, 210, 42, .9, "rgba(47,79,79,.55)"); xiangyun(c, 322, 66, .7, "rgba(47,79,79,.45)");
+    lantern(c, 30, 128, .85);
+    papercutBird(c, 78, 168, .9);
   }
   function beach(c, W, H) {
     // 沙滩纹理 + 贝壳 + 脚印 + 远处小岛棕榈影
@@ -33,7 +77,17 @@ window.SceneDetail = (function () {
     for (let i = 0; i < 6; i++) ellipse(c, 120 + i * 26, 330 + (i % 2) * 12, 5, 8, "rgba(200,160,100,.6)");
     ellipse(c, 492, 176, 44, 8, "rgba(30,130,110,.75)");
     line(c, 492, 176, 486, 140, "#6b4a2a", 5);
-    for (let a = 0; a < 5; a++) line(c, 486, 140, 486 + Math.cos(a * 1.25) * 26, 140 - 8 + Math.sin(a * 1.25) * 10, "#1f9d63", 4);
+    for (let a = 0; a < 5; a++) line(c, 486, 140, 486 + Math.cos(a * 1.25) * 26, 140 - 8 + Math.sin(a * 1.25) * 10, "#2f5f4a", 4);
+    // 南海渔港：云纹浪 + 渔灯 + 远帆影（避差异热区）
+    c.strokeStyle = "rgba(246,239,221,.55)"; c.lineWidth = 2.2;
+    for (let i = 0; i < 6; i++) { const x = 36 + i * 84, y = 238 + (i % 2) * 22;
+      c.beginPath(); c.arc(x, y, 13, Math.PI, 0); c.stroke();
+      c.beginPath(); c.arc(x + 24, y, 9, Math.PI, 0); c.stroke(); }
+    lantern(c, 492, 238, .8);
+    c.fillStyle = "rgba(43,53,53,.55)";
+    c.beginPath(); c.moveTo(60, 196); c.lineTo(60, 162); c.lineTo(84, 196); c.closePath(); c.fill();
+    c.fillRect(44, 196, 52, 6);
+    xiangyun(c, 196, 44, .8, "rgba(47,79,79,.5)");
   }
   function city(c, W, H) {
     // 街道透视 + 路灯光晕 + 橱窗倒影
@@ -48,7 +102,16 @@ window.SceneDetail = (function () {
       line(c, x, 258, x, 330, "#3a3a4a", 6);
       ellipse(c, x, 254, 9, 9, "#ffe9a3");
     });
-    for (let i = 0; i < 22; i++) ellipse(c, rnd(i + 11) * W, 336 + rnd(i + 80) * 40, 7, 2, "rgba(255,210,120,.28)");
+    for (let i = 0; i < 22; i++) ellipse(c, rnd(i + 11) * W, 336 + rnd(i + 80) * 40, 7, 2, "rgba(240,192,96,.28)");
+    // 长安夜市：红灯笼串 + 牌楼剪影 + 回纹（顶部边缘，避月亮差异区）
+    line(c, 0, 18, 290, 30, "rgba(20,16,12,.8)", 2);
+    lantern(c, 36, 50, .95); lantern(c, 92, 44, .8); lantern(c, 252, 52, .9);
+    c.fillStyle = "rgba(24,20,16,.88)";
+    c.fillRect(322, 108, 9, 66); c.fillRect(402, 108, 9, 66);
+    c.beginPath(); c.moveTo(306, 112); c.quadraticCurveTo(366, 92, 426, 112); c.lineTo(420, 122);
+    c.quadraticCurveTo(366, 104, 312, 122); c.closePath(); c.fill();
+    c.fillRect(330, 128, 72, 8);
+    huiwen(c, 14, H - 30, 1, "rgba(240,192,96,.7)"); huiwen(c, W - 30, H - 30, 1, "rgba(240,192,96,.7)");
   }
   function undersea(c, W, H) {
     // 珊瑚丛 + 岩石 + 沙纹（避开差异热区边缘绘制）
@@ -58,14 +121,29 @@ window.SceneDetail = (function () {
       ellipse(c, x, y + 16, 20, 8, "rgba(90,110,130,.8)");
     });
     for (let i = 0; i < 30; i++) ellipse(c, rnd(i + 5) * W, 348 + rnd(i + 90) * 28, 8, 2, "rgba(190,165,110,.5)");
-    for (let i = 0; i < 16; i++) { c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1.6; c.beginPath(); c.arc(rnd(i + 21) * W, 40 + rnd(i + 33) * 260, 2.5 + rnd(i) * 3.5, 0, 7); c.stroke(); }
+    for (let i = 0; i < 16; i++) { c.strokeStyle = "rgba(246,239,221,.5)"; c.lineWidth = 1.6; c.beginPath(); c.arc(rnd(i + 21) * W, 40 + rnd(i + 33) * 260, 2.5 + rnd(i) * 3.5, 0, 7); c.stroke(); }
+    // 东海龙宫：祥云纹水波 + 宫灯 + 珊瑚枝（边缘，避鱼/水母差异）
+    xiangyun(c, 24, 40, .85, "rgba(246,239,221,.6)"); xiangyun(c, 452, 44, .75, "rgba(246,239,221,.55)");
+    xiangyun(c, 236, 34, .65, "rgba(246,239,221,.45)");
+    lantern(c, 30, 196, .8); lantern(c, 494, 196, .8);
+    [[66, 368], [462, 370]].forEach(([x, y]) => {
+      for (let b = -2; b < 3; b++) line(c, x, y, x + b * 9, y - 26 - Math.abs(2 - Math.abs(b)) * 6, "#c73e2e", 5); });
   }
   function snow(c, W, H) {
     // 雪地脚印小径 + 冰面反光 + 松枝积雪点
     for (let i = 0; i < 7; i++) ellipse(c, 250 + (i % 2 ? 16 : -16), 330 + i * 8, 6, 4, "rgba(170,200,225,.75)");
     ellipse(c, 96, 362, 62, 10, "rgba(160,210,240,.55)");
     ellipse(c, 432, 366, 54, 9, "rgba(160,210,240,.5)");
-    for (let i = 0; i < 34; i++) ellipse(c, rnd(i + 13) * W, 292 + rnd(i + 70) * 84, 4 + rnd(i) * 5, 2, "rgba(255,255,255,.9)");
+    for (let i = 0; i < 34; i++) ellipse(c, rnd(i + 13) * W, 292 + rnd(i + 70) * 84, 4 + rnd(i) * 5, 2, "rgba(253,250,240,.9)");
+    // 雪山小筑：红墙 + 窗棂 + 松枝 + 祥云（避雪人/雪橇/烟囱差异）
+    c.fillStyle = "rgba(160,52,40,.92)"; c.fillRect(0, 316, 52, 64); c.fillRect(W - 52, 316, 52, 64);
+    c.fillStyle = "#33383a"; c.fillRect(0, 308, 58, 10); c.fillRect(W - 58, 308, 58, 10);
+    lattice(c, 10, 330, 32, 36); lattice(c, W - 42, 330, 32, 36);
+    line(c, 0, 66, 74, 92, "#4a3a2a", 6);
+    for (let i = 0; i < 7; i++) line(c, 12 + i * 10, 72 + i * 3, 2 + i * 10, 96 + i * 3, "rgba(47,79,61,.9)", 3.4);
+    xiangyun(c, 300, 46, .8, "rgba(85,102,94,.6)");
+    lantern(c, 34, 172, .8);
+    papercutBird(c, 56, 58, .85);
   }
   const painters = [garden, beach, city, undersea, snow];
   return { draw(c, levelIndex, W, H) { if (painters[levelIndex]) painters[levelIndex](c, W, H); } };
