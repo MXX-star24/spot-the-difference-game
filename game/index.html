@@ -148,7 +148,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <g stroke="#3d2812" stroke-width="3.2" stroke-linecap="round"><line x1="98" y1="120" x2="74" y2="352"/><line x1="168" y1="206" x2="200" y2="352"/><line x1="40" y1="232" x2="14" y2="352"/></g>
 <g fill="#3d2812"><circle cx="98" cy="120" r="3.6"/><circle cx="168" cy="206" r="3.6"/><circle cx="40" cy="232" r="3.6"/></g>
 </g></svg>
-<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
+<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/><path d="M60 52 q14 16 4 30 M170 34 q16 18 6 34 M290 52 q14 16 4 30 M410 34 q16 18 6 34 M530 40 q14 16 4 30" fill="none" stroke="rgba(246,239,221,.55)" stroke-width="2.4"/><path d="M115 44 q14 16 4 30 M235 44 q14 16 4 30 M355 44 q14 16 4 30 M475 44 q14 16 4 30" fill="none" stroke="rgba(30,30,40,.25)" stroke-width="2.2"/><g fill="#e8c476"><circle cx="330" cy="66" r="3.4"/><circle cx="330" cy="76" r="3"/><circle cx="330" cy="85" r="3.6"/></g><g fill="#c73e2e"><circle cx="330" cy="71" r="2.6"/><circle cx="330" cy="80.5" r="2.6"/></g><g fill="#e8c476"><circle cx="120" cy="58" r="3"/><circle cx="120" cy="67" r="2.6"/><circle cx="540" cy="52" r="3"/><circle cx="540" cy="61" r="2.6"/></g></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
 <div id="trans"></div><div id="toast"></div>
 <header><h1>水墨找不同</h1><p class="sub">江湖寻异图 · 点出两幅画卷不一样的地方 · 点错扣分扣时 · 放大镜可细看笔墨</p></header>
 <div class="bar">
@@ -424,14 +424,24 @@ function seeded(i){const x=Math.sin(i*127.1+li*311.7)*43758.5453;return x-Math.f
 function papercutFrame(c){ // 红色剪纸纹样边框 + 窗花角饰 + 镂空花点（两图共用，贴边不遮差异）
  const R="#b03a2e";c.strokeStyle=R;c.lineWidth=3;c.strokeRect(7,7,W-14,H-14);
  c.lineWidth=1.4;c.strokeRect(13,13,W-26,H-26);
- const chuanghua=(x,y)=>{c.save();c.translate(x,y);c.rotate(Math.PI/4);
-  c.fillStyle=R;c.fillRect(-11,-11,22,22);c.fillStyle="#f3ead8";c.fillRect(-6,-6,12,12);
-  c.fillStyle=R;c.beginPath();c.arc(0,0,3.4,0,7);c.fill();c.restore()};
- chuanghua(7,7);chuanghua(W-7,7);chuanghua(7,H-7);chuanghua(W-7,H-7);
- const flowerCut=(x,y)=>{c.fillStyle=R;for(let i=0;i<5;i++){const a=i/5*Math.PI*2;
-   c.beginPath();c.ellipse(x+Math.cos(a)*6,y+Math.sin(a)*6,5,3.2,a,0,7);c.fill()}
-  c.fillStyle="#f3ead8";c.beginPath();c.arc(x,y,2.6,0,7);c.fill()}; // 镂空花心
+ const chuanghua=(x,y)=>{c.save();c.translate(x,y); // 窗花细化：锯齿外圈+八瓣+月牙镂空
+  c.fillStyle=R;c.beginPath();for(let i=0;i<32;i++){const a=i/32*Math.PI*2,r=i%2?11.5:14.5;
+   const px=Math.cos(a)*r,py=Math.sin(a)*r;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();
+  c.fillStyle="#f3ead8";c.beginPath();c.arc(0,0,9.5,0,7);c.fill();
+  c.fillStyle=R;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+   c.beginPath();c.ellipse(Math.cos(a)*5.6,Math.sin(a)*5.6,4.4,2.4,a,0,7);c.fill()}
+  c.fillStyle="#f3ead8";c.beginPath();c.arc(0,0,3.6,0,7);c.fill();
+  c.fillStyle=R;c.beginPath();c.arc(1.4,-.8,3,0,7);c.fill(); // 月牙镂空心
+  c.restore()};
+ chuanghua(10,10);chuanghua(W-10,10);chuanghua(10,H-10);chuanghua(W-10,H-10);
+ const flowerCut=(x,y)=>{c.fillStyle=R;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+   c.beginPath();c.ellipse(x+Math.cos(a)*6.4,y+Math.sin(a)*6.4,5,2.9,a,0,7);c.fill()}
+  c.fillStyle="#f3ead8";c.beginPath();c.arc(x,y,3,0,7);c.fill();
+  c.fillStyle=R;c.beginPath();c.arc(x+1.1,y-.7,2.4,0,7);c.fill()}; // 月牙镂空花心
  flowerCut(W/2,7);flowerCut(W/2,H-7);flowerCut(7,H/2);flowerCut(W-7,H/2);
+ c.strokeStyle=R;c.lineWidth=1.5;c.beginPath(); // 剪纸锯齿纹边（上下）
+ for(let x=30;x<=W-30;x+=9){c.lineTo(x,10.5);c.lineTo(x+4.5,15)}c.stroke();c.beginPath();
+ for(let x=30;x<=W-30;x+=9){c.lineTo(x,H-10.5);c.lineTo(x+4.5,H-15)}c.stroke();
  c.fillStyle=R;for(let x=44;x<W-30;x+=36){c.beginPath();c.arc(x,7,2.2,0,7);c.fill();
   c.beginPath();c.arc(x,H-7,2.2,0,7);c.fill()}
  // 青花瓷纹内框：钴蓝双线 + 缠枝卷草点（贴边，两图共用）
@@ -442,7 +452,20 @@ function papercutFrame(c){ // 红色剪纸纹样边框 + 窗花角饰 + 镂空�
   c.strokeStyle=B;c.lineWidth=1.3;c.beginPath();c.arc(x+12,21.5,4.5,Math.PI*.1,Math.PI*1.5);c.stroke();
   c.beginPath();c.arc(x+12,H-21.5,4.5,Math.PI*1.1,Math.PI*2.5);c.stroke()}
  for(let y=48;y<H-40;y+=34){c.beginPath();c.arc(21.5,y,2.4,0,7);c.fill();
-  c.beginPath();c.arc(W-21.5,y,2.4,0,7);c.fill()}}
+  c.beginPath();c.arc(W-21.5,y,2.4,0,7);c.fill()}
+ // 青花缠枝莲：蓝框上下藤蔓 + 莲花（贴边）
+ c.strokeStyle="rgba(29,78,137,.75)";c.lineWidth=1.5;c.beginPath();
+ for(let x=36;x<=W-36;x+=8)c.lineTo(x,29+Math.sin((x-36)/24)*2.6);c.stroke();c.beginPath();
+ for(let x=36;x<=W-36;x+=8)c.lineTo(x,H-29+Math.sin((x-36)/24)*2.6);c.stroke();
+ const lotus=(x,y)=>{c.fillStyle="rgba(29,78,137,.8)";[-1,0,1].forEach(i=>{c.beginPath();
+   c.ellipse(x+i*5,y-(i?0:2),3.8,6,i*.55,0,7);c.fill()});
+  c.fillStyle="#f3ead8";c.beginPath();c.ellipse(x,y-2.4,1.7,3.8,0,0,7);c.fill()};
+ for(let x=84;x<W-50;x+=96){lotus(x,29);lotus(x,H-29)}
+ // 海水江崖纹角饰（四角层叠水波）
+ c.strokeStyle="rgba(29,78,137,.6)";c.lineWidth=1.5;
+ [[34,44],[W-34,44],[34,H-44],[W-34,H-44]].forEach(([cx,cy])=>{for(let r=0;r<3;r++){
+   c.beginPath();c.arc(cx,cy+(cy<H/2?r*5:-r*5),13-r*3.4,Math.PI*1.05,Math.PI*1.95);c.stroke();
+   c.beginPath();c.arc(cx,cy+(cy<H/2?r*5:-r*5),7-r*1.8,Math.PI*1.1,Math.PI*1.9);c.stroke()}})}
 function detail(c){ // 真皮影幕布：素白幕面织纹 + 油灯光晕分层（灯芯/内焰/外晕/漫光），两图同绘不造假差异
  const layers=[[46,"rgba(255,248,214,.34)"],[120,"rgba(250,214,130,.22)"],[250,"rgba(242,196,104,.13)"],[420,"rgba(238,188,100,.06)"]];
  layers.forEach(([r,col])=>{const g=c.createRadialGradient(W/2,H*.42,4,W/2,H*.42,r);
