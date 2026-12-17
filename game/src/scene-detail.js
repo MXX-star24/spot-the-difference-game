@@ -294,6 +294,130 @@ window.SceneDetail = (function () {
     c.fillStyle = "rgba(29,78,137,.55)";
     for (let x = 36; x < W - 24; x += 30) { c.beginPath(); c.arc(x, 40, 1.8, 0, 7); c.fill(); }
     haiShui(c, 44, H - 44, W - 88, "rgba(29,78,137,.38)"); }
+  /* ===== 插画级氛围层：渐变光影 / 远近层次 / 大量小元素（两图共用） ===== */
+  const PAL = [ // 每关: 光晕色, 远山色, 雾色, 粒子色, 前景色
+    ["rgba(255,236,180,", "rgba(95,138,120,", "rgba(246,239,221,", "rgba(232,168,192,", "rgba(47,95,74,"],
+    ["rgba(255,224,170,", "rgba(70,120,118,", "rgba(246,239,221,", "rgba(255,255,255,", "rgba(120,90,50,"],
+    ["rgba(240,192,96,", "rgba(30,36,48,", "rgba(120,130,160,", "rgba(255,220,150,", "rgba(16,18,24,"],
+    ["rgba(170,230,220,", "rgba(24,70,80,", "rgba(190,235,225,", "rgba(246,239,221,", "rgba(18,60,66,"],
+    ["rgba(255,244,214,", "rgba(120,150,145,", "rgba(253,250,240,", "rgba(255,255,255,", "rgba(60,90,80,"],
+    ["rgba(255,214,150,", "rgba(150,105,58,", "rgba(243,220,175,", "rgba(220,180,110,", "rgba(110,76,40,"],
+    ["rgba(240,205,140,", "rgba(28,40,46,", "rgba(170,190,195,", "rgba(255,230,180,", "rgba(20,34,38,"],
+    ["rgba(255,240,205,", "rgba(95,138,120,", "rgba(246,242,230,", "rgba(253,250,240,", "rgba(60,95,80,"]];
+  function ridge(c, W, baseY, amp, col, seed) { // 远山剪影：多峰贝塞尔 + 渐变
+    const g = c.createLinearGradient(0, baseY - amp * 2, 0, baseY + 30);
+    g.addColorStop(0, col + ".55)"); g.addColorStop(1, col + ".12)");
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, baseY + 30);
+    for (let x = 0; x <= W; x += 26) {
+      const y = baseY - Math.abs(Math.sin(x / 74 + seed)) * amp - rnd(seed + x) * amp * .45;
+      c.quadraticCurveTo(x - 13, y - amp * .35, x, y); }
+    c.lineTo(W, baseY + 30); c.closePath(); c.fill(); }
+  function mist(c, W, y, h, col) { // 雾带：横向渐变软边
+    const g = c.createLinearGradient(0, y - h, 0, y + h);
+    g.addColorStop(0, col + "0)"); g.addColorStop(.5, col + ".34)"); g.addColorStop(1, col + "0)");
+    c.fillStyle = g; c.fillRect(0, y - h, W, h * 2); }
+  function atmoBack(c, li, W, H) {
+    const p = PAL[li] || PAL[0];
+    const gx = li % 2 ? W - 92 : 96, gy = 66; // 天光光晕
+    let g = c.createRadialGradient(gx, gy, 6, gx, gy, 240);
+    g.addColorStop(0, p[0] + ".5)"); g.addColorStop(.45, p[0] + ".18)"); g.addColorStop(1, p[0] + "0)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    ridge(c, W, 196, 74, p[1], li * 3 + 1);      // 远山层
+    ridge(c, W, 238, 52, p[1], li * 5 + 9);      // 中景层
+    mist(c, W, 208, 26, p[2]); mist(c, W, 262, 20, p[2]);
+    // 远景小元素：飞鸟群 / 远帆 / 塔影（按关点缀，低对比不抢差异）
+    c.strokeStyle = p[4] + ".5)"; c.lineWidth = 2; c.lineCap = "round";
+    for (let i = 0; i < 7; i++) { const x = 60 + rnd(li * 40 + i) * 400, y = 52 + rnd(li * 40 + i + 20) * 74, s = 5 + rnd(i + li) * 4;
+      c.beginPath(); c.arc(x - s, y, s, Math.PI * 1.15, Math.PI * 1.9); c.stroke();
+      c.beginPath(); c.arc(x + s, y, s, Math.PI * 1.1, Math.PI * 1.85); c.stroke(); }
+  }
+  function atmoFront(c, li, W, H) {
+    const p = PAL[li] || PAL[0];
+    // 地面光影：底部渐暗 + 中部受光
+    let g = c.createLinearGradient(0, H * .55, 0, H);
+    g.addColorStop(0, "rgba(30,30,20,0)"); g.addColorStop(1, "rgba(30,30,20,.20)");
+    c.fillStyle = g; c.fillRect(0, H * .55, W, H * .45);
+    // 飘粒：花瓣/雪/火星/气泡（大量小元素，种子固定两图一致）
+    for (let i = 0; i < 90; i++) {
+      const x = rnd(li * 131 + i * 3) * W, y = rnd(li * 131 + i * 3 + 1) * H, r = .8 + rnd(i + li) * 2.1;
+      c.fillStyle = p[3] + (.25 + rnd(i * 7 + li) * .5) + ")";
+      c.beginPath(); c.ellipse(x, y, r * 1.5, r, rnd(i) * 3, 0, 7); c.fill(); }
+    // 前景框景：底部两角草叶/芦苇剪影，营造近景层次
+    c.strokeStyle = p[4] + ".78)"; c.lineCap = "round";
+    [0, 1].forEach(side => { const bx = side ? W - 6 : 6, dir = side ? -1 : 1;
+      for (let i = 0; i < 16; i++) { const h = 34 + rnd(li * 60 + side * 30 + i) * 58;
+        c.lineWidth = 2.6 - i % 3 * .6; c.beginPath();
+        c.moveTo(bx + dir * i * 4.5, H);
+        c.quadraticCurveTo(bx + dir * (i * 4.5 + 8), H - h * .6, bx + dir * (i * 4.5 + 17 + rnd(i) * 10), H - h);
+        c.stroke();
+        if (i % 3 === 0) ellipse(c, bx + dir * (i * 4.5 + 17), H - h, 5, 2.6, p[4] + ".7)"); } });
+    // 宣纸纹理：细密纸纹点 + 墨晕
+    for (let i = 0; i < 260; i++) {
+      c.fillStyle = i % 2 ? "rgba(120,95,60,.07)" : "rgba(255,252,240,.09)";
+      c.fillRect(rnd(li * 211 + i) * W, rnd(li * 211 + i + 99) * H, 2.2, 1.1); }
+    // 暗角收束画面
+    g = c.createRadialGradient(W / 2, H / 2, H * .42, W / 2, H / 2, H * .95);
+    g.addColorStop(0, "rgba(26,22,14,0)"); g.addColorStop(1, "rgba(26,22,14,.26)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+  function dunhuangExtra(c, W, H) { // 封面关加密：崖壁层理 / 佛龛光晕 / 沙纹 / 飞天剪影
+    for (let i = 0; i < 9; i++) { // 崖壁岩层横纹
+      c.strokeStyle = "rgba(110,76,40," + (.16 + (i % 3) * .07) + ")"; c.lineWidth = 2 + i % 3;
+      c.beginPath(); c.moveTo(36, 52 + i * 26);
+      c.bezierCurveTo(180, 44 + i * 26, 340, 60 + i * 26, 484, 50 + i * 26); c.stroke(); }
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 6; q++) { // 佛龛暖光
+      const x = 84 + q * 72, y = 100 + r * 64;
+      const g = c.createRadialGradient(x, y, 2, x, y, 30);
+      g.addColorStop(0, "rgba(255,205,120,.34)"); g.addColorStop(1, "rgba(255,205,120,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, 30, 0, 7); c.fill(); }
+    for (let i = 0; i < 26; i++) { // 沙丘波纹
+      c.strokeStyle = "rgba(150,108,58,.4)"; c.lineWidth = 1.6; c.beginPath();
+      const y = 306 + i * 3; c.moveTo(rnd(i + 5) * 120, y);
+      c.quadraticCurveTo(260, y - 12 - rnd(i) * 8, 400 + rnd(i + 9) * 120, y); c.stroke(); }
+    [[150, 150, 1], [372, 138, -1], [262, 196, 1]].forEach(([x, y, dir]) => { // 飞天小剪影
+      c.fillStyle = "rgba(122,74,44,.75)";
+      c.beginPath(); c.ellipse(x, y, 13, 5.5, -.4 * dir, 0, 7); c.fill();
+      c.beginPath(); c.arc(x + 14 * dir, y - 6, 4.6, 0, 7); c.fill();
+      c.strokeStyle = "rgba(176,58,46,.7)"; c.lineWidth = 3.4; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x - 10 * dir, y); c.bezierCurveTo(x - 34 * dir, y - 16, x - 44 * dir, y + 12, x - 64 * dir, y + 4); c.stroke();
+      c.strokeStyle = "rgba(46,111,115,.7)";
+      c.beginPath(); c.moveTo(x - 8 * dir, y + 5); c.bezierCurveTo(x - 30 * dir, y + 20, x - 46 * dir, y - 6, x - 60 * dir, y + 14); c.stroke(); });
+    for (let i = 0; i < 14; i++) huiwen(c, 40 + i * 34, 252, .55, "rgba(138,95,48,.5)"); // 壁画带纹
+    // 经幡长串：两道弧线彩幡横贯崖壁（避差异在其上绘制）
+    [[36, 118, 484, 104], [36, 226, 484, 214]].forEach(([x1, y1, x2, y2], row) => {
+      c.strokeStyle = "rgba(90,64,36,.8)"; c.lineWidth = 2; c.beginPath();
+      c.moveTo(x1, y1); c.quadraticCurveTo(260, y1 + 34, x2, y2); c.stroke();
+      const cols = ["#2e5f8a", "#f3ead8", "#b03a2e", "#2f6b4a", "#d9a441"];
+      for (let i = 0; i < 22; i++) { const t = i / 21, x = x1 + (x2 - x1) * t;
+        const y = (1 - t) * (1 - t) * y1 + 2 * (1 - t) * t * (y1 + 34) + t * t * y2;
+        c.fillStyle = cols[(i + row) % 5]; c.globalAlpha = .88;
+        c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x + 6, y); c.lineTo(x + 4, y + 17); c.lineTo(x - 4, y + 17);
+        c.closePath(); c.fill(); c.globalAlpha = 1;
+        c.fillStyle = "rgba(90,64,36,.55)"; c.fillRect(x - 2.5, y + 5, 5, 1.6); c.fillRect(x - 2.5, y + 10, 5, 1.6); } });
+    // 远景佛塔 + 驼队剪影（沙丘脊线，低对比层次）
+    c.fillStyle = "rgba(122,84,44,.8)";
+    [452, 478].forEach((x, i) => { const h = 44 - i * 12;
+      c.beginPath(); c.moveTo(x - 11, 318); c.lineTo(x, 318 - h); c.lineTo(x + 11, 318); c.closePath(); c.fill();
+      c.fillRect(x - 1.5, 318 - h - 12, 3, 13); ellipse(c, x, 318 - h - 14, 3.4, 3.4, "rgba(122,84,44,.9)"); });
+    for (let i = 0; i < 4; i++) { const x = 330 + i * 34, y = 330 + (i % 2) * 5, s = .62 - i * .07;
+      c.fillStyle = "rgba(96,66,36,.72)";
+      c.beginPath(); c.ellipse(x, y, 15 * s + 6, 7 * s + 3, 0, 0, 7); c.fill();
+      c.beginPath(); c.arc(x - 6 * s, y - 8 * s, 5 * s + 2, 0, 7); c.fill();
+      c.beginPath(); c.arc(x + 5 * s, y - 8 * s, 5 * s + 2, 0, 7); c.fill();
+      c.strokeStyle = "rgba(96,66,36,.72)"; c.lineWidth = 3.4; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x + 14 * s, y - 3); c.quadraticCurveTo(x + 20 * s, y - 13 * s, x + 23 * s, y - 17 * s); c.stroke();
+      [-9, 8].forEach(dx => { c.beginPath(); c.moveTo(x + dx * s, y + 5); c.lineTo(x + dx * s, y + 14 * s); c.stroke(); }); }
+    // 藻井华盖：顶部中央莲花藻井
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2;
+      c.fillStyle = i % 2 ? "rgba(46,111,115,.85)" : "rgba(176,58,46,.85)";
+      c.beginPath(); c.ellipse(260 + Math.cos(a) * 26, 40 + Math.sin(a) * 13, 13, 6, a, 0, 7); c.fill(); }
+    ellipse(c, 260, 40, 13, 8, "#d9a441"); ellipse(c, 260, 40, 6, 4, "#f3ead8");
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
-  return { draw(c, levelIndex, W, H) { if (painters[levelIndex]) painters[levelIndex](c, W, H); densePattern(c, W, H); } };
+  return { draw(c, levelIndex, W, H) {
+    atmoBack(c, levelIndex, W, H);
+    if (painters[levelIndex]) painters[levelIndex](c, W, H);
+    if (levelIndex === 5) dunhuangExtra(c, W, H);
+    atmoFront(c, levelIndex, W, H);
+    densePattern(c, W, H); } };
 })();
