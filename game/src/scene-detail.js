@@ -413,11 +413,44 @@ window.SceneDetail = (function () {
       c.beginPath(); c.ellipse(260 + Math.cos(a) * 26, 40 + Math.sin(a) * 13, 13, 6, a, 0, 7); c.fill(); }
     ellipse(c, 260, 40, 13, 8, "#d9a441"); ellipse(c, 260, 40, 6, 4, "#f3ead8");
   }
+
+  function extraDensity(c, li, W, H) { // 场景再加密: 两图共用低对比小元素, 差异在其上绘制不遮挡
+    const p = PAL[li] || PAL[0];
+    // 上角垂珠串 + 流苏(框景, 贴边)
+    [26, W - 26].forEach((x, side) => {
+      for (let i = 0; i < 9; i++) ellipse(c, x + Math.sin(i * 1.3 + side) * 3, 34 + i * 11, 2.6, 2.6,
+        i % 2 ? "rgba(232,196,118,.8)" : "rgba(199,62,46,.75)");
+      c.strokeStyle = "rgba(199,62,46,.7)"; c.lineWidth = 1.4;
+      for (let i = -2; i < 3; i++) { c.beginPath(); c.moveTo(x + i * 2, 134);
+        c.quadraticCurveTo(x + i * 3.4, 148, x + i * 4.4, 160); c.stroke(); } });
+    // 中景纹理短笔触: 草/水/地面(种子固定, 两图一致)
+    c.lineCap = "round";
+    for (let i = 0; i < 150; i++) {
+      const x = 24 + rnd(li * 307 + i * 3) * (W - 48), y = H * .52 + rnd(li * 307 + i * 3 + 1) * H * .42;
+      const len = 7 + rnd(i + li) * 13;
+      c.strokeStyle = p[4] + (.13 + rnd(i * 5 + li) * .2) + ")"; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + len * .5, y - 3 - rnd(i) * 4, x + len, y); c.stroke(); }
+    // 上景细点: 花瓣/星尘/水泡微粒
+    for (let i = 0; i < 70; i++) {
+      const x = 20 + rnd(li * 401 + i * 3) * (W - 40), y = 24 + rnd(li * 401 + i * 3 + 1) * H * .44;
+      ellipse(c, x, y, 1.4 + rnd(i + li) * 1.8, 1.1 + rnd(i) * 1.3, p[3] + (.3 + rnd(i * 7) * .4) + ")"); }
+    // 远景屋脊/塔影带(低对比层次, 中段)
+    c.fillStyle = p[1] + ".30)";
+    for (let i = 0; i < 6; i++) { const x = 44 + i * 86 + rnd(li + i) * 18, y = 252 + (i % 2) * 14, w = 40 + rnd(i * 3 + li) * 22;
+      c.beginPath(); c.moveTo(x - w / 2, y); c.quadraticCurveTo(x, y - 17, x + w / 2, y);
+      c.lineTo(x + w / 2 - 6, y + 5); c.lineTo(x - w / 2 + 6, y + 5); c.closePath(); c.fill();
+      c.fillRect(x - w / 2 + 8, y + 5, w - 16, 13); }
+    // 地面石点与落花
+    for (let i = 0; i < 46; i++)
+      ellipse(c, 22 + rnd(li * 503 + i * 3) * (W - 44), H - 18 - rnd(li * 503 + i * 3 + 1) * 54,
+        2.4 + rnd(i) * 3.6, 1.5 + rnd(i + li) * 1.6, i % 3 ? p[4] + ".28)" : "rgba(232,168,192,.5)");
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
     if (painters[levelIndex]) painters[levelIndex](c, W, H);
     if (levelIndex === 5) dunhuangExtra(c, W, H);
+    extraDensity(c, levelIndex, W, H);
     atmoFront(c, levelIndex, W, H);
     densePattern(c, W, H); } };
 })();
