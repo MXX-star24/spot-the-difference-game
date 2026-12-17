@@ -59,6 +59,14 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 .stats div{background:rgba(255,252,240,.85);border:1px solid rgba(43,43,43,.3);border-radius:3px 12px 4px 13px;padding:9px 12px}.stats b{display:block;font-size:19px}
 @media(max-width:620px){.wrap{flex-wrap:wrap}canvas{width:min(94vw,520px)}}
 @media(max-width:820px){header{padding-top:6px}h1{font-size:30px}.sub{font-size:13px;margin-top:3px}header::after{margin-top:1px;font-size:12px}.bar{gap:5px;padding:6px}.pill{padding:5px 9px;font-size:13px}.pill.remain{font-size:16px}button{padding:7px 12px;font-size:13px}.panel h3{font-size:13px;margin-bottom:6px;padding:4px 10px}#msg{font-size:15px;min-height:22px;padding:3px}}
+.howto{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.howto span{background:rgba(47,79,79,.10);border:1px solid rgba(47,79,79,.45);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:800;letter-spacing:.08em;color:#2f4f4f}
+#playBtn{box-shadow:0 10px 28px rgba(143,44,32,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s,filter .18s}
+#playBtn:hover{transform:translateY(-2px) scale(1.03)}
+.bar{box-shadow:0 8px 22px rgba(60,45,20,.18)}
+#dots{letter-spacing:.22em;color:#2f4f4f}
+#dots .on{color:#06a67e}
+.card .grade{font-size:52px;font-weight:1000;color:#b03a2e;line-height:1;text-shadow:2px 3px 0 rgba(176,125,60,.35)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <div id="titleScreen">
@@ -149,14 +157,15 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <g stroke="#3d2812" stroke-width="3.2" stroke-linecap="round"><line x1="98" y1="120" x2="74" y2="352"/><line x1="168" y1="206" x2="200" y2="352"/><line x1="40" y1="232" x2="14" y2="352"/></g>
 <g fill="#3d2812"><circle cx="98" cy="120" r="3.6"/><circle cx="168" cy="206" r="3.6"/><circle cx="40" cy="232" r="3.6"/></g>
 </g></svg>
-<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/><path d="M60 52 q14 16 4 30 M170 34 q16 18 6 34 M290 52 q14 16 4 30 M410 34 q16 18 6 34 M530 40 q14 16 4 30" fill="none" stroke="rgba(246,239,221,.55)" stroke-width="2.4"/><path d="M115 44 q14 16 4 30 M235 44 q14 16 4 30 M355 44 q14 16 4 30 M475 44 q14 16 4 30" fill="none" stroke="rgba(30,30,40,.25)" stroke-width="2.2"/><g fill="#e8c476"><circle cx="330" cy="66" r="3.4"/><circle cx="330" cy="76" r="3"/><circle cx="330" cy="85" r="3.6"/></g><g fill="#c73e2e"><circle cx="330" cy="71" r="2.6"/><circle cx="330" cy="80.5" r="2.6"/></g><g fill="#e8c476"><circle cx="120" cy="58" r="3"/><circle cx="120" cy="67" r="2.6"/><circle cx="540" cy="52" r="3"/><circle cx="540" cy="61" r="2.6"/></g></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.34em;color:#8f2c20;font-weight:900;margin:2px 0">SPOT THE DIFFERENCE</p><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
+<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/><path d="M60 52 q14 16 4 30 M170 34 q16 18 6 34 M290 52 q14 16 4 30 M410 34 q16 18 6 34 M530 40 q14 16 4 30" fill="none" stroke="rgba(246,239,221,.55)" stroke-width="2.4"/><path d="M115 44 q14 16 4 30 M235 44 q14 16 4 30 M355 44 q14 16 4 30 M475 44 q14 16 4 30" fill="none" stroke="rgba(30,30,40,.25)" stroke-width="2.2"/><g fill="#e8c476"><circle cx="330" cy="66" r="3.4"/><circle cx="330" cy="76" r="3"/><circle cx="330" cy="85" r="3.6"/></g><g fill="#c73e2e"><circle cx="330" cy="71" r="2.6"/><circle cx="330" cy="80.5" r="2.6"/></g><g fill="#e8c476"><circle cx="120" cy="58" r="3"/><circle cx="120" cy="67" r="2.6"/><circle cx="540" cy="52" r="3"/><circle cx="540" cy="61" r="2.6"/></g></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.34em;color:#8f2c20;font-weight:900;margin:2px 0">SPOT THE DIFFERENCE</p><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="howto"><span>👀 双卷对照</span><span>🔍 放大镜 · 闪烁对比</span><span>🔥 连击加分</span><span>🏆 八卷通关</span></div><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
 <div id="trans"></div><div id="toast"></div>
 <header><h1>水墨找不同</h1><p class="sub">江湖寻异图 · SPOT THE DIFFERENCE · 点出两幅画卷不一样的地方 · 点错扣分扣时</p></header>
 <div class="bar">
-<span class="pill" id="level">关卡 1/8</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span>
+<span class="pill" id="level">关卡 1/8</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span><span class="pill" id="dots" aria-label="差异进度点"></span>
 <span class="pill" id="time">⏱ 90s</span><span class="pill" id="score">⭐ 0</span>
 <button id="hint">💡 提示 (-30分)</button><span class="pill" id="combo" aria-label="连击">🔥 连击 ×0</span>
 <button class="ghost toggle" id="magnify" aria-pressed="false">🔍 放大镜</button>
+<button class="ghost toggle" id="blink" aria-pressed="false">✨ 闪烁对比</button>
 <button class="ghost" id="sound" aria-pressed="true">🔊 音效</button><button class="ghost" id="restart">↺ 重开本关</button>
 <select id="levelSel" aria-label="自由选关" style="border-radius:3px 13px 4px 14px;padding:9px 12px;font-family:inherit;font-weight:800;border:1.5px solid rgba(43,43,43,.55);background:rgba(255,252,240,.9);color:#2b2b2b">
 <option value="0">第1关 江南园林</option><option value="1">第2关 南海渔港</option><option value="2">第3关 长安夜市</option><option value="3">第4关 东海龙宫</option><option value="4">第5关 雪山小筑</option><option value="5">第6关 敦煌莫高窟</option><option value="6">第7关 苏州园林夜</option><option value="7">第8关 西湖断桥</option></select>
@@ -169,11 +178,12 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <div class="panel"><h3>异 卷 · SPOT THE DIFFERENCE</h3><canvas id="b" width="520" height="380" tabindex="0" role="img" aria-label="找不同图。可用方向键移动准星，回车确认。"></canvas></div>
 </div><div id="msg" aria-live="polite">开始吧！</div>
 <footer>八幅画卷 · 江南园林 / 南海渔港 / 长安夜市 / 东海龙宫 / 雪山小筑 / 敦煌莫高窟 / 苏州园林夜 / 西湖断桥 · 五十七处异同 · 难度递增</footer>
-<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">继续</button></div></div>
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="grade" id="ovGrade"></div><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">继续</button></div></div>
 <script src="src/scene-detail.js"></script>
 <script src="src/difficulty.js"></script>
 <script>
 "use strict";
+if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 const W=520,H=380;
 /* ===== 1. 数据与坐标分离 =====
    每个差异项只定义一份几何数据 {x,y,w,h}（中心+边界框）。
@@ -426,7 +436,7 @@ function ctxD(cv){const c=cv.getContext("2d");c.setTransform(DPR,0,0,DPR,0,0);re
 const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 let li=0,score=0,levelStartScore=0,found=new Set(),left=0,timer=null,locked=false,
     hints=0,combo=0,maxCombo=0,clicks=0,comboTimer=null,soundOn=true,audioCtx=null,
-    ripples=[],confetti=[],floaters=[],hintFx=null,wrongFx=null,magOn=false,mag=null,challenge=false,
+    ripples=[],confetti=[],floaters=[],hintFx=null,wrongFx=null,magOn=false,mag=null,challenge=false,blinkOn=false,started=false,
     tally={base:0,combo:0,time:0,hint:0,wrong:0},
     cross={x:W/2,y:H/2,show:false},animT=0,lastWin=false;
 
@@ -513,6 +523,10 @@ function renderBase(){ // 常驻层：仅开局/找到时调用
    c.fillStyle="#fff";c.font="bold 19px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("✓",d.x+d.w/2,d.y-d.h/2+1)})})}
 function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
  c.clearRect(0,0,W,H);c.drawImage(base,0,0,W,H);
+ if(blinkOn&&side==="a"&&started&&!locked){const ph=reduced?.5:(now%1100)/1100;
+  if(ph<.5){c.globalAlpha=.92;c.drawImage(baseB,0,0,W,H);c.globalAlpha=1;
+   c.fillStyle="rgba(176,58,46,.92)";c.beginPath();c.roundRect(W/2-58,34,116,26,13);c.fill();
+   c.fillStyle="#fdf6e3";c.font="bold 14px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("✨ 异卷闪烁中",W/2,48)}}
  // 提示圈（特效层，rAF 驱动闪烁，不受倒计时影响）
  if(hintFx&&side==="b"){if(now>=hintFx.until)hintFx=null;else{
   hintFx.blinks=Math.floor((now-hintFx.started)/260); // 闪烁计数，draw 统一绘制
@@ -530,7 +544,8 @@ function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
  confetti=confetti.filter(p=>now-p.t<1800);
  confetti.forEach(p=>{const dt=(now-p.t)/1000;c.save();c.translate(p.x+p.vx*dt,p.y+p.vy*dt+260*dt*dt);c.rotate(p.rot+dt*7);c.fillStyle=p.col;c.fillRect(-4,-2,8,4);c.restore()});
  if(wrongFx&&now-wrongFx.t<600){const k=1-(now-wrongFx.t)/600;c.strokeStyle=`rgba(239,71,111,${k})`;c.lineWidth=5;
-  c.strokeRect(wrongFx.x-34,wrongFx.y-34,68,68);c.strokeStyle=`rgba(239,71,111,${k*.8})`;c.lineWidth=6;c.strokeRect(3,3,W-6,H-6)}
+  c.strokeRect(wrongFx.x-34,wrongFx.y-34,68,68);
+  c.lineCap="round";c.beginPath();c.moveTo(wrongFx.x-20,wrongFx.y-20);c.lineTo(wrongFx.x+20,wrongFx.y+20);c.moveTo(wrongFx.x+20,wrongFx.y-20);c.lineTo(wrongFx.x-20,wrongFx.y+20);c.stroke();c.strokeStyle=`rgba(239,71,111,${k*.8})`;c.lineWidth=6;c.strokeRect(3,3,W-6,H-6)}
  floaters=floaters.filter(f=>now-f.t<1100);
  floaters.forEach(f=>{const k=(now-f.t)/1100;c.globalAlpha=1-k;c.fillStyle=f.col;c.font="bold 22px sans-serif";c.textAlign="center";
   c.shadowColor=f.col;c.shadowBlur=18;c.strokeStyle="rgba(0,0,40,.55)";c.lineWidth=4;
@@ -555,18 +570,19 @@ function hud(){const L=LEVELS[li],totalTime=Math.round(L.time*(challenge?.6:1));
  $("score").textContent=`⭐ ${score}`;
  $("fill").style.width=(found.size/L.diffs.length*100)+"%";
  $("prog").setAttribute("aria-valuenow",Math.round(found.size/L.diffs.length*100));
+ $("dots").innerHTML=L.diffs.map((d,i)=>`<span class="${found.has(i)?"on":""}">${found.has(i)?"●":"○"}</span>`).join("");
  const el=$("combo");el.textContent=`🔥 连击 ×${combo}`;el.classList.toggle("combo",combo>=2)}
 function msg(t){$("msg").textContent=t}
 /* 成就 + 每日挑战 */
 const ACH=[["first","👀 初窥门径"],["combo3","🏮 连珠三响"],["perfect","🎯 火眼金睛"],["speed","⚡ 疾风快眼"],["master","🏆 登峰造极"]];
-let achGot=new Set(JSON.parse(localStorage.getItem("std-ach")||"[]"));
+let achGot=new Set();try{achGot=new Set(JSON.parse(localStorage.getItem("std-ach")||"[]"))}catch(e){}
 function renderAch(){$("achBar").innerHTML=ACH.map(([k,n])=>`<span class="${achGot.has(k)?"on":""}">${achGot.has(k)?"✓":"🔒"} ${n}</span>`).join("")}
-function unlock(k){if(achGot.has(k))return;achGot.add(k);localStorage.setItem("std-ach",JSON.stringify([...achGot]));renderAch();
+function unlock(k){if(achGot.has(k))return;achGot.add(k);try{localStorage.setItem("std-ach",JSON.stringify([...achGot]))}catch(e){}renderAch();
  const t=$("toast");t.textContent="🏅 成就解锁："+ACH.find(a=>a[0]===k)[1];t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);sfx.win()}
 const today=new Date(),dailySeed=today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate();
 $("dailyBadge").textContent=`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%LEVELS.length].name}`;
 renderAch();
-$("playBtn").onclick=()=>{startAmbient();sfx.click();$("titleScreen").style.display="none";li=dailySeed%LEVELS.length;score=0;transition(()=>startLevel())};
+$("playBtn").onclick=()=>{startAmbient();sfx.click();started=true;$("titleScreen").style.display="none";li=dailySeed%LEVELS.length;score=0;transition(()=>startLevel())};
 function transition(fn){const tr=$("trans");tr.textContent=LEVELS[li].name;tr.style.display="flex";
  setTimeout(()=>{fn();setTimeout(()=>tr.style.display="none",450)},650)}
 
@@ -577,7 +593,7 @@ function resetFx(){ripples=[];confetti=[];floaters=[];hintFx=null;wrongFx=null;m
 function startLevel(){found=new Set();hints=0;combo=0;maxCombo=0;clicks=0;locked=false;lastWin=false;
  levelStartScore=score;tally={base:0,combo:0,time:0,hint:0,wrong:0};left=Math.round(LEVELS[li].time*(challenge?.6:1));resetFx();clearInterval(timer);$("levelSel").value=String(li);
  $("ov").style.display="none";renderBase();
- timer=setInterval(()=>{if(locked)return;left--;if(left<=5&&left>0)sfx.tick();hud(); // 只更新 HUD，不重绘
+ timer=setInterval(()=>{if(locked||!started)return;left--;if(left<=5&&left>0)sfx.tick();hud(); // 只更新 HUD，不重绘
   if(left<=0){left=0;hud();endLevel(false)}},1000);
  msg(LEVELS[li].name+" — 找出 "+LEVELS[li].diffs.length+" 处不同！"+window.Difficulty[li].note);hud()}
 function retryLevel(){score=levelStartScore;startLevel()} // 重开/超时：清零本关分数
@@ -586,6 +602,7 @@ function endLevel(win){if(locked)return;locked=true;lastWin=win;clearInterval(ti
  const acc=clicks?Math.round(found.size/clicks*100):100;
  $("ovStats").innerHTML=`<div>找到<b>${found.size}/${L.diffs.length}</b></div><div>剩余时间<b>${Math.max(0,left)}s</b></div><div>最高连击<b>×${maxCombo}</b></div><div>命中率<b>${acc}%</b></div><div>基础分<b>+${tally.base}</b></div><div>连击奖励<b>+${tally.combo}</b></div><div>时间奖励<b>+${tally.time}</b></div><div>提示扣分<b>-${tally.hint}</b></div><div>点错扣分<b>-${tally.wrong}</b></div><div>本关得分<b>${score-levelStartScore}</b></div>`;
  win?sfx.win():sfx.lose();if(win){burst(W/2,120);if(clicks===found.size)unlock("perfect");if(left>L.time*.5)unlock("speed");if(li===LEVELS.length-1)unlock("master")}
+ $("ovGrade").textContent=win?(acc===100&&hints===0?"S":acc>=80?"A":acc>=55?"B":"C"):"";
  if(win){const stars=left>L.time*.5?3:left>L.time*.25?2:1;
   $("ovTitle").textContent=li===LEVELS.length-1?"🏆 全部通关！":"🎉 过关！";
   $("ovStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
@@ -597,7 +614,7 @@ function endLevel(win){if(locked)return;locked=true;lastWin=win;clearInterval(ti
  hud();$("ov").style.display="flex"}
 function pick(x,y){let best=-1,bestV=1;LEVELS[li].diffs.forEach((d,j)=>{if(found.has(j))return;
  const v=hitTest(d,x,y);if(v<=1&&v<bestV){bestV=v;best=j}});return best}
-function click(cv,e){if(locked)return;startAmbient();const r=cv.getBoundingClientRect();
+function click(cv,e){if(locked||!started)return;startAmbient();const r=cv.getBoundingClientRect();
  const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  const i=pick(x,y);clicks++;
  if(i>=0){const d=LEVELS[li].diffs[i];found.add(i);combo++;maxCombo=Math.max(maxCombo,combo);
@@ -619,7 +636,7 @@ function click(cv,e){if(locked)return;startAmbient();const r=cv.getBoundingClien
   cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");
   hud();if(left<=0)endLevel(false)}}
 ca.addEventListener("click",e=>click(ca,e));cb.addEventListener("click",e=>click(cb,e));
-$("hint").onclick=()=>{if(locked)return;const i=LEVELS[li].diffs.findIndex((d,j)=>!found.has(j));
+$("hint").onclick=()=>{if(locked||!started)return;const i=LEVELS[li].diffs.findIndex((d,j)=>!found.has(j));
  if(i<0)return;{const cost=challenge?60:30,cut=Math.min(cost,score-levelStartScore);score-=cut;tally.hint+=cut}hints++;
  const now=performance.now();hintFx={i,started:now,until:now+2200,blinks:0}; // 带过期+闪烁计数，draw 统一绘制
  sfx.hint();msg("💡 看右图闪烁的圈");hud()};
@@ -627,12 +644,14 @@ $("restart").onclick=()=>retryLevel();
 $("ovBtn").onclick=()=>{$("ov").style.display="none";
  if(lastWin){if(li===LEVELS.length-1){li=0;score=0}else li++;transition(()=>startLevel())}
  else retryLevel()};
-$("levelSel").onchange=e=>{li=+e.target.value;score=0;startLevel();msg("🎯 自由选关："+LEVELS[li].name)};
+$("levelSel").onchange=e=>{started=true;$("titleScreen").style.display="none";li=+e.target.value;score=0;startLevel();msg("🎯 自由选关："+LEVELS[li].name)};
 $("challenge").onclick=()=>{challenge=!challenge;$("challenge").setAttribute("aria-pressed",challenge);
  $("hint").textContent=challenge?"💡 提示 (-60分)":"💡 提示 (-30分)";score=0;startLevel();
  msg(challenge?"⚔️ 挑战模式：时间60%、连击奖励翻倍、提示-60":"普通模式")};
 $("magnify").onclick=()=>{magOn=!magOn;mag=null;
  $("magnify").setAttribute("aria-pressed",magOn);msg(magOn?"🔍 放大镜开：移动到图上查看":"🔍 放大镜关")};
+$("blink").onclick=()=>{blinkOn=!blinkOn;$("blink").setAttribute("aria-pressed",blinkOn);
+ sfx.click();msg(blinkOn?"✨ 闪烁对比开：原卷上闪现异卷，差异会跳动":"✨ 闪烁对比关")};
 $("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 音效":"🔇 静音";
  $("sound").setAttribute("aria-pressed",soundOn);if(soundOn)sfx.hint()};
 [[ca,"a"],[cb,"b"]].forEach(([cv,side])=>{
@@ -648,11 +667,13 @@ $("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 �
   else if(k==="Enter"||k===" "){e.preventDefault();cross.show=true;const r=cv.getBoundingClientRect();
    click(cv,{clientX:r.left+cross.x*r.width/W,clientY:r.top+cross.y*r.height/H})}});
  cv.addEventListener("pointerdown",()=>{cross.show=false})});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").style.display==="flex")$("ovBtn").click()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").style.display==="flex")$("ovBtn").click();
+ else if(started&&!locked){const k=e.key.toLowerCase();
+  if(k==="h")$("hint").click();else if(k==="m")$("magnify").click();else if(k==="b")$("blink").click()}});
 (function loop(ts){animT=ts/1000;drawFx(ca,baseA,"a");drawFx(cb,baseB,"b");requestAnimationFrame(loop)})(0);
 startLevel();
 // 供自动化测试的状态出口（不影响游玩）
 window.__STD={LEVELS,hitTest,pick,startLevel,retryLevel,endLevel,
- get state(){return{li,score,levelStartScore,found:found.size,left,locked,combo,hints,clicks,tally:{...tally},challenge,DPR,hintFx}},
+ get state(){return{li,score,levelStartScore,found:found.size,left,locked,combo,hints,clicks,tally:{...tally},challenge,DPR,hintFx,blinkOn,started}},
  setLevel(n,s){li=n;score=s||0;startLevel()}};
 </script></body></html>
