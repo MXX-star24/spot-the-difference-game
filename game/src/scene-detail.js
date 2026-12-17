@@ -640,6 +640,42 @@ window.SceneDetail = (function () {
     c.fillStyle = "rgba(255,243,207,.95)"; c.font = "bold 13px serif";
     c.textAlign = "center"; c.fillText("敦", W - 47, H - 18);
   }
+
+  /* ===== 冲刺终层: 飞天华盖/经幡珠帘/金线勾勒(两图共用, 差异在其上) ===== */
+  function sprintFinale(c, li, W, H) {
+    // 四边垂珠流苏: 上沿珠帘, 装裱华盖感
+    for (let x = 28; x < W - 20; x += 24) {
+      line(c, x, 12, x, 24 + ((x / 24) % 3) * 4, "rgba(217,164,65,.5)", 1);
+      ellipse(c, x, 27 + ((x / 24) % 3) * 4, 2.2, 2.8, "rgba(255,236,180,.85)"); }
+    // 双侧金线回纹竖带
+    [16, W - 16].forEach(x => { for (let y = 36; y < H - 30; y += 30) {
+      c.strokeStyle = "rgba(217,164,65,.45)"; c.lineWidth = 1.3;
+      c.strokeRect(x - 5, y, 10, 10); c.strokeRect(x - 2.5, y + 2.5, 5, 5); } });
+    if (li !== 5) return;
+    // 封面: 双飞天华盖剪影(飘带+璎珞), 顶部构图
+    [[150, 66, 1], [370, 66, -1]].forEach(([x, y, dir]) => {
+      c.strokeStyle = "rgba(46,111,115,.65)"; c.lineWidth = 5; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x - 44 * dir, y + 16);
+      c.bezierCurveTo(x - 18 * dir, y - 20, x + 22 * dir, y + 26, x + 52 * dir, y - 8); c.stroke();
+      c.strokeStyle = "rgba(199,62,46,.55)"; c.lineWidth = 3.4;
+      c.beginPath(); c.moveTo(x - 40 * dir, y + 24);
+      c.bezierCurveTo(x - 10 * dir, y - 8, x + 26 * dir, y + 34, x + 50 * dir, y + 4); c.stroke();
+      ellipse(c, x, y, 6, 7.4, "rgba(255,236,200,.92)");
+      c.fillStyle = "rgba(164,58,44,.78)"; c.beginPath();
+      c.moveTo(x - 8, y + 22); c.quadraticCurveTo(x, y + 2, x + 9, y + 22);
+      c.quadraticCurveTo(x, y + 30, x - 8, y + 22); c.fill();
+      for (let i = 0; i < 7; i++) ellipse(c, x + (i - 3) * 4.4, y + 15 + Math.abs(i - 3) * 1.6,
+        1.7, 1.7, "rgba(255,226,160,.95)"); });
+    // 中央大龛火焰背光: 放射金焰纹
+    for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283;
+      line(c, 260 + Math.cos(a) * 62, 178 + Math.sin(a) * 62,
+        260 + Math.cos(a) * (78 + (i % 3) * 7), 178 + Math.sin(a) * (78 + (i % 3) * 7),
+        "rgba(217,164,65,.34)", 2.2); }
+    // 底部莲台水波带: 莲瓣连续纹
+    for (let x = 30; x < W - 24; x += 26) {
+      c.fillStyle = ((x / 26) | 0) % 2 ? "rgba(46,111,115,.4)" : "rgba(199,62,46,.36)";
+      c.beginPath(); c.ellipse(x, H - 18, 11, 5.4, 0, 3.14, 6.29); c.fill(); }
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
@@ -649,5 +685,5 @@ window.SceneDetail = (function () {
     atmoFront(c, levelIndex, W, H);
     masterGrade(c, levelIndex, W, H);
     densePattern(c, W, H);
-    top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); } };
+    top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); sprintFinale(c, levelIndex, W, H); } };
 })();
