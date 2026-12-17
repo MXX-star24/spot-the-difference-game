@@ -412,6 +412,42 @@ window.SceneDetail = (function () {
       c.fillStyle = i % 2 ? "rgba(46,111,115,.85)" : "rgba(176,58,46,.85)";
       c.beginPath(); c.ellipse(260 + Math.cos(a) * 26, 40 + Math.sin(a) * 13, 13, 6, a, 0, 7); c.fill(); }
     ellipse(c, 260, 40, 13, 8, "#d9a441"); ellipse(c, 260, 40, 6, 4, "#f3ead8");
+    // 中央大龛拱门描金 + 两侧力士剪影(构图中心, 两图共用, 差异在其上)
+    c.strokeStyle = "rgba(217,164,65,.75)"; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(196, 262); c.lineTo(196, 150); c.quadraticCurveTo(260, 92, 324, 150); c.lineTo(324, 262); c.stroke();
+    c.strokeStyle = "rgba(176,58,46,.55)"; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(206, 262); c.lineTo(206, 154); c.quadraticCurveTo(260, 104, 314, 154); c.lineTo(314, 262); c.stroke();
+    for (let i = 0; i < 15; i++) { const a = Math.PI + i / 14 * Math.PI; // 拱门火焰纹珠
+      ellipse(c, 260 + Math.cos(a) * 66, 158 + Math.sin(a) * 58, 3, 4.4, i % 2 ? "rgba(199,62,46,.8)" : "rgba(232,196,118,.9)"); }
+    [[186, 232], [334, 232]].forEach(([x, y]) => { // 龛侧小像剪影
+      ellipse(c, x, y - 22, 6, 7, "rgba(90,64,36,.8)");
+      c.fillStyle = "rgba(122,74,44,.8)"; c.beginPath();
+      c.moveTo(x - 9, y + 26); c.quadraticCurveTo(x, y - 16, x + 9, y + 26); c.closePath(); c.fill(); });
+    // 壁画矿物颜料质感: 石青/石绿/朱砂细点 + 金箔闪点
+    for (let i = 0; i < 320; i++) {
+      const x = 42 + rnd(i * 3 + 17) * 436, y = 66 + rnd(i * 3 + 18) * 196;
+      ellipse(c, x, y, 1.5, 1.1, ["rgba(46,111,115,.30)", "rgba(95,150,110,.28)", "rgba(199,62,46,.26)", "rgba(232,196,118,.4)"][i % 4]); }
+    for (let i = 0; i < 42; i++) { // 金箔星点
+      const x = 48 + rnd(i * 7 + 3) * 424, y = 70 + rnd(i * 7 + 4) * 188;
+      c.strokeStyle = "rgba(255,230,160,.75)"; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(x - 3, y); c.lineTo(x + 3, y); c.moveTo(x, y - 3); c.lineTo(x, y + 3); c.stroke(); }
+    // 香炉青烟: 底部两缕袅袅烟(氛围, 低对比)
+    [120, 400].forEach(x => { c.strokeStyle = "rgba(246,239,221,.5)"; c.lineWidth = 2.6; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x, 292); c.bezierCurveTo(x - 12, 268, x + 12, 250, x - 4, 226); c.stroke();
+      c.strokeStyle = "rgba(246,239,221,.3)"; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(x + 8, 292); c.bezierCurveTo(x - 2, 270, x + 18, 254, x + 6, 232); c.stroke();
+      ellipse(c, x + 3, 296, 13, 5, "rgba(90,64,36,.85)"); ellipse(c, x + 3, 293, 9, 3.4, "rgba(217,164,65,.9)"); });
+    // 顶部两尊大飞天剪影(飘带+璎珞, 封面第一眼)
+    [[92, 96, 1], [428, 96, -1]].forEach(([x, y, dir]) => {
+      c.fillStyle = "rgba(140,86,48,.82)";
+      c.beginPath(); c.ellipse(x, y, 20, 8, -.45 * dir, 0, 7); c.fill();
+      c.beginPath(); c.arc(x + 21 * dir, y - 10, 7, 0, 7); c.fill();
+      ellipse(c, x + 21 * dir, y - 19, 5, 4, "rgba(176,58,46,.85)"); // 发髻
+      c.strokeStyle = "rgba(176,58,46,.78)"; c.lineWidth = 5; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x - 14 * dir, y - 2); c.bezierCurveTo(x - 52 * dir, y - 26, x - 66 * dir, y + 16, x - 96 * dir, y + 2); c.stroke();
+      c.strokeStyle = "rgba(46,111,115,.78)";
+      c.beginPath(); c.moveTo(x - 12 * dir, y + 7); c.bezierCurveTo(x - 46 * dir, y + 30, x - 70 * dir, y - 8, x - 90 * dir, y + 20); c.stroke();
+      for (let i = 0; i < 5; i++) ellipse(c, x + (10 - i * 2) * dir, y + 8 + i * 6, 2.2, 2.2, i % 2 ? "#e8c476" : "#c73e2e"); });
   }
 
   function extraDensity(c, li, W, H) { // 场景再加密: 两图共用低对比小元素, 差异在其上绘制不遮挡
