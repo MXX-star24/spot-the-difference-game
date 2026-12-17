@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>水墨找不同 · 江湖寻异图</title>
+<title>Ink Scroll — Spot the Difference</title>
 <style>
 /* 中国古典风：青绿山水 / 工笔重彩 / 宣纸底 / 墨色 / 朱红 / 黛青 / 赭石，晕染留白，无霓虹 */
 *{box-sizing:border-box}body{margin:0;font-family:"STKaiti","KaiTi","PingFang SC","Microsoft YaHei",serif;background:radial-gradient(760px 420px at 12% -6%,rgba(47,79,79,.20),transparent 65%),radial-gradient(820px 520px at 92% 4%,rgba(199,62,46,.14),transparent 62%),radial-gradient(600px 380px at 55% 108%,rgba(176,125,60,.18),transparent 65%),linear-gradient(165deg,#f6efdd,#efe3c8 55%,#e7d7b4);color:#2b2b2b;min-height:100vh}
@@ -157,32 +157,37 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #c73e2e;outline-offs
 <g stroke="#3d2812" stroke-width="3.2" stroke-linecap="round"><line x1="98" y1="120" x2="74" y2="352"/><line x1="168" y1="206" x2="200" y2="352"/><line x1="40" y1="232" x2="14" y2="352"/></g>
 <g fill="#3d2812"><circle cx="98" cy="120" r="3.6"/><circle cx="168" cy="206" r="3.6"/><circle cx="40" cy="232" r="3.6"/></g>
 </g></svg>
-<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/><path d="M60 52 q14 16 4 30 M170 34 q16 18 6 34 M290 52 q14 16 4 30 M410 34 q16 18 6 34 M530 40 q14 16 4 30" fill="none" stroke="rgba(246,239,221,.55)" stroke-width="2.4"/><path d="M115 44 q14 16 4 30 M235 44 q14 16 4 30 M355 44 q14 16 4 30 M475 44 q14 16 4 30" fill="none" stroke="rgba(30,30,40,.25)" stroke-width="2.2"/><g fill="#e8c476"><circle cx="330" cy="66" r="3.4"/><circle cx="330" cy="76" r="3"/><circle cx="330" cy="85" r="3.6"/></g><g fill="#c73e2e"><circle cx="330" cy="71" r="2.6"/><circle cx="330" cy="80.5" r="2.6"/></g><g fill="#e8c476"><circle cx="120" cy="58" r="3"/><circle cx="120" cy="67" r="2.6"/><circle cx="540" cy="52" r="3"/><circle cx="540" cy="61" r="2.6"/></g></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 每日一局</div><h1>水墨找不同</h1><p style="letter-spacing:.34em;color:#8f2c20;font-weight:900;margin:2px 0">SPOT THE DIFFERENCE</p><p style="letter-spacing:.18em;color:#5a4a33">江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式</p><div class="howto"><span>👀 双卷对照</span><span>🔍 放大镜 · 闪烁对比</span><span>🔥 连击加分</span><span>🏆 八卷通关</span></div><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">展开画卷</button><p style="color:#6a573a">今日首关由日期决定，每日一新局</p></div></div>
+<div class="titleCard"><svg class="feitian" viewBox="0 0 660 86" aria-hidden="true"><path d="M-10 62 C120 6 240 92 380 34 C470 -2 580 44 672 12 L660 34 C560 66 470 24 384 56 C250 108 130 30 -4 82 Z" fill="rgba(46,111,115,.75)"/><path d="M-6 30 C140 76 280 2 420 52 C520 86 600 40 668 62 L656 78 C580 58 510 100 416 70 C280 26 150 94 2 48 Z" fill="rgba(192,138,62,.68)"/><path d="M30 78 C180 30 330 84 500 28" fill="none" stroke="rgba(176,58,46,.65)" stroke-width="7" stroke-linecap="round"/><path d="M60 52 q14 16 4 30 M170 34 q16 18 6 34 M290 52 q14 16 4 30 M410 34 q16 18 6 34 M530 40 q14 16 4 30" fill="none" stroke="rgba(246,239,221,.55)" stroke-width="2.4"/><path d="M115 44 q14 16 4 30 M235 44 q14 16 4 30 M355 44 q14 16 4 30 M475 44 q14 16 4 30" fill="none" stroke="rgba(30,30,40,.25)" stroke-width="2.2"/><g fill="#e8c476"><circle cx="330" cy="66" r="3.4"/><circle cx="330" cy="76" r="3"/><circle cx="330" cy="85" r="3.6"/></g><g fill="#c73e2e"><circle cx="330" cy="71" r="2.6"/><circle cx="330" cy="80.5" r="2.6"/></g><g fill="#e8c476"><circle cx="120" cy="58" r="3"/><circle cx="120" cy="67" r="2.6"/><circle cx="540" cy="52" r="3"/><circle cx="540" cy="61" r="2.6"/></g></svg><div class="seal" aria-hidden="true">寻异<br>之图</div><div class="daily" id="dailyBadge">📅 Daily Challenge</div><h1>Ink Scroll</h1><p style="letter-spacing:.34em;color:#8f2c20;font-weight:900;margin:2px 0">SPOT THE DIFFERENCE</p><p style="letter-spacing:.18em;color:#5a4a33">Jiangnan Garden · South Sea Harbor · Chang'an Night Market · Dragon Palace · Snowy Cabin · Dunhuang Mogao Caves · Suzhou Garden Night · West Lake<br>8 ink scrolls · 57 differences · combos, achievements & challenge mode</p><div class="howto"><span>👀 Twin scrolls</span><span>🔍 Magnifier · Blink compare</span><span>🔥 Combo bonus</span><span>🏆 Clear all 8 scrolls</span></div><div class="ach" id="achBar"></div><button id="playBtn" style="font-size:20px;padding:14px 38px">Unroll the Scroll</button> <button id="langBtn" class="ghost">中文</button><p id="dailyNote" style="color:#6a573a">Today's first scroll is set by the date — a new game every day</p></div></div>
 <div id="trans"></div><div id="toast"></div>
-<header><h1>水墨找不同</h1><p class="sub">江湖寻异图 · SPOT THE DIFFERENCE · 点出两幅画卷不一样的地方 · 点错扣分扣时</p></header>
+<header><h1>Ink Scroll</h1><p class="sub">SPOT THE DIFFERENCE · Tap what changed between the twin scrolls · Wrong taps cost points & time</p></header>
 <div class="bar">
-<span class="pill" id="level">关卡 1/8</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span><span class="pill" id="dots" aria-label="差异进度点"></span>
+<span class="pill" id="level">Level 1/8</span><span class="pill" id="diffLabel">★☆☆☆☆ Novice</span><span class="pill" id="found">✓ Found 0/5</span><span class="pill remain" id="remain">🎯 5 left</span><span class="pill" id="dots" aria-label="差异进度点"></span>
 <span class="pill" id="time">⏱ 90s</span><span class="pill" id="score">⭐ 0</span>
-<button id="hint">💡 提示 (-30分)</button><span class="pill" id="combo" aria-label="连击">🔥 连击 ×0</span>
-<button class="ghost toggle" id="magnify" aria-pressed="false">🔍 放大镜</button>
-<button class="ghost toggle" id="blink" aria-pressed="false">✨ 闪烁对比</button>
-<button class="ghost" id="sound" aria-pressed="true">🔊 音效</button><button class="ghost" id="restart">↺ 重开本关</button>
+<button id="hint">💡 Hint (-30)</button><span class="pill" id="combo" aria-label="combo">🔥 Combo ×0</span>
+<button class="ghost toggle" id="magnify" aria-pressed="false">🔍 Magnifier</button>
+<button class="ghost toggle" id="blink" aria-pressed="false">✨ Blink Compare</button>
+<button class="ghost" id="sound" aria-pressed="true">🔊 Sound</button><button class="ghost" id="restart">↺ Restart</button><button class="ghost" id="langBtn2">中文</button>
 <select id="levelSel" aria-label="自由选关" style="border-radius:3px 13px 4px 14px;padding:9px 12px;font-family:inherit;font-weight:800;border:1.5px solid rgba(43,43,43,.55);background:rgba(255,252,240,.9);color:#2b2b2b">
 <option value="0">第1关 江南园林</option><option value="1">第2关 南海渔港</option><option value="2">第3关 长安夜市</option><option value="3">第4关 东海龙宫</option><option value="4">第5关 雪山小筑</option><option value="5">第6关 敦煌莫高窟</option><option value="6">第7关 苏州园林夜</option><option value="7">第8关 西湖断桥</option></select>
-<button class="ghost toggle" id="challenge" aria-pressed="false">⚔️ 挑战模式</button>
+<button class="ghost toggle" id="challenge" aria-pressed="false">⚔️ Challenge</button>
 </div>
 <div id="timeBarWrap" aria-hidden="true"><div id="timeBar"></div></div>
 <div class="progress" role="progressbar" aria-label="本关进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><div id="fill"></div></div>
 <div class="wrap">
-<div class="panel"><h3>原 卷 · ORIGINAL</h3><canvas id="a" width="520" height="380" tabindex="0" role="img" aria-label="原图。可用方向键移动准星，回车确认。"></canvas></div>
-<div class="panel"><h3>异 卷 · SPOT THE DIFFERENCE</h3><canvas id="b" width="520" height="380" tabindex="0" role="img" aria-label="找不同图。可用方向键移动准星，回车确认。"></canvas></div>
-</div><div id="msg" aria-live="polite">开始吧！</div>
-<footer>八幅画卷 · 江南园林 / 南海渔港 / 长安夜市 / 东海龙宫 / 雪山小筑 / 敦煌莫高窟 / 苏州园林夜 / 西湖断桥 · 五十七处异同 · 难度递增</footer>
-<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="grade" id="ovGrade"></div><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">继续</button></div></div>
+<div class="panel"><h3 id="panelA">ORIGINAL</h3><canvas id="a" width="520" height="380" tabindex="0" role="img" aria-label="原图。可用方向键移动准星，回车确认。"></canvas></div>
+<div class="panel"><h3 id="panelB">SPOT THE DIFFERENCE</h3><canvas id="b" width="520" height="380" tabindex="0" role="img" aria-label="找不同图。可用方向键移动准星，回车确认。"></canvas></div>
+</div><div id="msg" aria-live="polite">Let's begin!</div>
+<footer id="foot">8 ink scrolls · Jiangnan Garden / South Sea Harbor / Chang'an Night Market / Dragon Palace / Snowy Cabin / Dunhuang Mogao Caves / Suzhou Garden Night / West Lake · 57 differences · rising difficulty</footer>
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="grade" id="ovGrade"></div><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">Continue</button></div></div>
 <script src="src/scene-detail.js"></script>
 <script src="src/difficulty.js"></script>
 <script>
 "use strict";
+/* i18n: English first, Chinese toggle */
+let lang="en";const T=(en,zh)=>lang==="en"?en:zh;
+const LEVEL_EN=["🏮 Jiangnan Garden","⛵ South Sea Harbor","🏮 Chang'an Night Market","🐉 Dragon Palace","❄️ Snowy Cabin","🪷 Dunhuang Mogao Caves","🌙 Suzhou Garden Night","🌉 West Lake Broken Bridge"];
+const DIFF_EN=[["Novice","Color shifts, vanished objects & petal counts"],["Adept","Vanishing, extra objects & shifted patterns"],["Skilled","Moon phase, sign colors & a shooting star"],["Expert","Flipped directions & bubble details"],["Master","Smoke, scarf & wreath-knot details"],["Grandmaster","Dunhuang murals: subtle hues & missing motifs"],["Subtle","Garden night: lattice gaps & lost reflections"],["Transcendent","West Lake: tiny motif & direction shifts"]];
+const levelName=i=>lang==="en"?LEVEL_EN[i]:LEVELS[i].name;
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 const W=520,H=380;
 /* ===== 1. 数据与坐标分离 =====
@@ -526,7 +531,7 @@ function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
  if(blinkOn&&side==="a"&&started&&!locked){const ph=reduced?.5:(now%1100)/1100;
   if(ph<.5){c.globalAlpha=.92;c.drawImage(baseB,0,0,W,H);c.globalAlpha=1;
    c.fillStyle="rgba(176,58,46,.92)";c.beginPath();c.roundRect(W/2-58,34,116,26,13);c.fill();
-   c.fillStyle="#fdf6e3";c.font="bold 14px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("✨ 异卷闪烁中",W/2,48)}}
+   c.fillStyle="#fdf6e3";c.font="bold 14px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(T("✨ Blinking twin scroll","✨ 异卷闪烁中"),W/2,48)}}
  // 提示圈（特效层，rAF 驱动闪烁，不受倒计时影响）
  if(hintFx&&side==="b"){if(now>=hintFx.until)hintFx=null;else{
   hintFx.blinks=Math.floor((now-hintFx.started)/260); // 闪烁计数，draw 统一绘制
@@ -561,29 +566,30 @@ function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
 function burst(x,y){if(reduced)return;const cols=["#ffd166","#06d6a0","#ef476f","#4cc9f0","#c77dff"];
  for(let i=0;i<34;i++)confetti.push({x,y,vx:(Math.random()-.5)*280,vy:-80-Math.random()*190,rot:Math.random()*7,col:cols[i%5],t:performance.now()})}
 function hud(){const L=LEVELS[li],totalTime=Math.round(L.time*(challenge?.6:1));
- $("level").textContent=`关卡 ${li+1}/${LEVELS.length} ${L.name}`;
- const df=window.Difficulty[li];$("diffLabel").textContent=`难度 ${df.stars} ${df.label}`;
- $("found").textContent=`✓ 找到 ${found.size}/${L.diffs.length}`;
- $("remain").textContent=found.size>=L.diffs.length?"🎉 全部找到！":`🎯 还剩 ${L.diffs.length-found.size} 处`;
+ $("level").textContent=`${T("Level","关卡")} ${li+1}/${LEVELS.length} ${levelName(li)}`;
+ const df=window.Difficulty[li];$("diffLabel").textContent=`${df.stars} ${lang==="en"?DIFF_EN[li][0]:df.label}`;
+ $("found").textContent=`✓ ${T("Found","找到")} ${found.size}/${L.diffs.length}`;
+ $("remain").textContent=found.size>=L.diffs.length?T("🎉 All found!","🎉 全部找到！"):`🎯 ${lang==="en"?(L.diffs.length-found.size)+" left":"还剩 "+(L.diffs.length-found.size)+" 处"}`;
  $("time").textContent=`⏱ ${left}s`;$("time").classList.toggle("danger",left<=15&&!locked);
  const tb=$("timeBar");tb.style.width=Math.max(0,left/totalTime*100)+"%";tb.classList.toggle("low",left<=15);
  $("score").textContent=`⭐ ${score}`;
  $("fill").style.width=(found.size/L.diffs.length*100)+"%";
  $("prog").setAttribute("aria-valuenow",Math.round(found.size/L.diffs.length*100));
  $("dots").innerHTML=L.diffs.map((d,i)=>`<span class="${found.has(i)?"on":""}">${found.has(i)?"●":"○"}</span>`).join("");
- const el=$("combo");el.textContent=`🔥 连击 ×${combo}`;el.classList.toggle("combo",combo>=2)}
+ const el=$("combo");el.textContent=`🔥 ${T("Combo","连击")} ×${combo}`;el.classList.toggle("combo",combo>=2)}
 function msg(t){$("msg").textContent=t}
 /* 成就 + 每日挑战 */
-const ACH=[["first","👀 初窥门径"],["combo3","🏮 连珠三响"],["perfect","🎯 火眼金睛"],["speed","⚡ 疾风快眼"],["master","🏆 登峰造极"]];
+const ACH=[["first","👀 First Glimpse","👀 初窥门径"],["combo3","🏮 Triple Combo","🏮 连珠三响"],["perfect","🎯 Eagle Eye","🎯 火眼金睛"],["speed","⚡ Swift Eyes","⚡ 疾风快眼"],["master","🏆 Scroll Master","🏆 登峰造极"]];
 let achGot=new Set();try{achGot=new Set(JSON.parse(localStorage.getItem("std-ach")||"[]"))}catch(e){}
-function renderAch(){$("achBar").innerHTML=ACH.map(([k,n])=>`<span class="${achGot.has(k)?"on":""}">${achGot.has(k)?"✓":"🔒"} ${n}</span>`).join("")}
+function renderAch(){$("achBar").innerHTML=ACH.map(a=>`<span class="${achGot.has(a[0])?"on":""}">${achGot.has(a[0])?"✓":"🔒"} ${lang==="en"?a[1]:a[2]}</span>`).join("")}
 function unlock(k){if(achGot.has(k))return;achGot.add(k);try{localStorage.setItem("std-ach",JSON.stringify([...achGot]))}catch(e){}renderAch();
- const t=$("toast");t.textContent="🏅 成就解锁："+ACH.find(a=>a[0]===k)[1];t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);sfx.win()}
+ const t=$("toast");const _a=ACH.find(a=>a[0]===k);t.textContent=T("🏅 Achievement: ","🏅 成就解锁：")+(lang==="en"?_a[1]:_a[2]);t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);sfx.win()}
 const today=new Date(),dailySeed=today.getFullYear()*372+(today.getMonth()+1)*31+today.getDate();
-$("dailyBadge").textContent=`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%LEVELS.length].name}`;
+function renderDaily(){$("dailyBadge").textContent=lang==="en"?`📅 Daily ${today.getMonth()+1}/${today.getDate()} · First scroll: ${LEVEL_EN[dailySeed%LEVELS.length]}`:`📅 每日挑战 ${today.getMonth()+1}月${today.getDate()}日 · 今日首关 ${LEVELS[dailySeed%LEVELS.length].name}`}
+renderDaily();
 renderAch();
 $("playBtn").onclick=()=>{startAmbient();sfx.click();started=true;$("titleScreen").style.display="none";li=dailySeed%LEVELS.length;score=0;transition(()=>startLevel())};
-function transition(fn){const tr=$("trans");tr.textContent=LEVELS[li].name;tr.style.display="flex";
+function transition(fn){const tr=$("trans");tr.textContent=levelName(li);tr.style.display="flex";
  setTimeout(()=>{fn();setTimeout(()=>tr.style.display="none",450)},650)}
 
 /* ===== 3. 状态流转闭环 =====
@@ -595,22 +601,22 @@ function startLevel(){found=new Set();hints=0;combo=0;maxCombo=0;clicks=0;locked
  $("ov").style.display="none";renderBase();
  timer=setInterval(()=>{if(locked||!started)return;left--;if(left<=5&&left>0)sfx.tick();hud(); // 只更新 HUD，不重绘
   if(left<=0){left=0;hud();endLevel(false)}},1000);
- msg(LEVELS[li].name+" — 找出 "+LEVELS[li].diffs.length+" 处不同！"+window.Difficulty[li].note);hud()}
+ msg(levelName(li)+(lang==="en"?" — find "+LEVELS[li].diffs.length+" differences! "+DIFF_EN[li][1]:" — 找出 "+LEVELS[li].diffs.length+" 处不同！"+window.Difficulty[li].note));hud()}
 function retryLevel(){score=levelStartScore;startLevel()} // 重开/超时：清零本关分数
 function endLevel(win){if(locked)return;locked=true;lastWin=win;clearInterval(timer);clearTimeout(comboTimer);combo=0;
  const L=LEVELS[li],bonus=win?left*5:0;if(win){score+=bonus;tally.time=bonus}
  const acc=clicks?Math.round(found.size/clicks*100):100;
- $("ovStats").innerHTML=`<div>找到<b>${found.size}/${L.diffs.length}</b></div><div>剩余时间<b>${Math.max(0,left)}s</b></div><div>最高连击<b>×${maxCombo}</b></div><div>命中率<b>${acc}%</b></div><div>基础分<b>+${tally.base}</b></div><div>连击奖励<b>+${tally.combo}</b></div><div>时间奖励<b>+${tally.time}</b></div><div>提示扣分<b>-${tally.hint}</b></div><div>点错扣分<b>-${tally.wrong}</b></div><div>本关得分<b>${score-levelStartScore}</b></div>`;
+ $("ovStats").innerHTML=[[T("Found","找到"),found.size+"/"+L.diffs.length],[T("Time left","剩余时间"),Math.max(0,left)+"s"],[T("Best combo","最高连击"),"×"+maxCombo],[T("Accuracy","命中率"),acc+"%"],[T("Base","基础分"),"+"+tally.base],[T("Combo bonus","连击奖励"),"+"+tally.combo],[T("Time bonus","时间奖励"),"+"+tally.time],[T("Hint cost","提示扣分"),"-"+tally.hint],[T("Wrong taps","点错扣分"),"-"+tally.wrong],[T("Level score","本关得分"),score-levelStartScore]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join("");
  win?sfx.win():sfx.lose();if(win){burst(W/2,120);if(clicks===found.size)unlock("perfect");if(left>L.time*.5)unlock("speed");if(li===LEVELS.length-1)unlock("master")}
  $("ovGrade").textContent=win?(acc===100&&hints===0?"S":acc>=80?"A":acc>=55?"B":"C"):"";
  if(win){const stars=left>L.time*.5?3:left>L.time*.25?2:1;
-  $("ovTitle").textContent=li===LEVELS.length-1?"🏆 全部通关！":"🎉 过关！";
+  $("ovTitle").textContent=li===LEVELS.length-1?T("🏆 All scrolls cleared!","🏆 全部通关！"):T("🎉 Level clear!","🎉 过关！");
   $("ovStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
-  $("ovText").textContent=`时间奖励 +${bonus} 分 · 总分 ${score}`;
-  $("ovBtn").textContent=li===LEVELS.length-1?"再来一局":"下一关 →";
- }else{$("ovTitle").textContent="⏰ 时间到";$("ovStars").textContent="☆☆☆";
-  $("ovText").textContent=`找到 ${found.size}/${L.diffs.length} 处 · 重试将清零本关得分`;
-  $("ovBtn").textContent="重试本关"}
+  $("ovText").textContent=lang==="en"?`Time bonus +${bonus} · Total ${score}`:`时间奖励 +${bonus} 分 · 总分 ${score}`;
+  $("ovBtn").textContent=li===LEVELS.length-1?T("Play again","再来一局"):T("Next scroll →","下一关 →");
+ }else{$("ovTitle").textContent=T("⏰ Time up","⏰ 时间到");$("ovStars").textContent="☆☆☆";
+  $("ovText").textContent=lang==="en"?`Found ${found.size}/${L.diffs.length} · Retry resets the level score`:`找到 ${found.size}/${L.diffs.length} 处 · 重试将清零本关得分`;
+  $("ovBtn").textContent=T("Retry level","重试本关")}
  hud();$("ov").style.display="flex"}
 function pick(x,y){let best=-1,bestV=1;LEVELS[li].diffs.forEach((d,j)=>{if(found.has(j))return;
  const v=hitTest(d,x,y);if(v<=1&&v<bestV){bestV=v;best=j}});return best}
@@ -624,7 +630,7 @@ function click(cv,e){if(locked||!started)return;startAmbient();const r=cv.getBou
   if(hintFx&&hintFx.i===i)hintFx=null;
   sfx.find(combo);unlock("first");if(combo>=3)unlock("combo3");clearTimeout(comboTimer);
   comboTimer=setTimeout(()=>{combo=0;hud()},4500);
-  msg(combo>=2?`✅ 连击 x${combo}！+${100+bonus}`:"✅ 找到一处！+100");
+  msg(combo>=2?`✅ ${T("Combo","连击")} x${combo}! +${100+bonus}`:T("✅ Found one! +100","✅ 找到一处！+100"));
   const sc=$("score");sc.classList.remove("pop");void sc.offsetWidth;sc.classList.add("pop");
   renderBase();hud();
   if(found.size===LEVELS[li].diffs.length)setTimeout(()=>endLevel(true),450)}
@@ -632,27 +638,27 @@ function click(cv,e){if(locked||!started)return;startAmbient();const r=cv.getBou
   ripples.push({x,y,t:performance.now(),col:"#ef476f"});
   floaters.push({x,y:y-14,text:"-20",col:"#ef476f",t:performance.now()});
   sfx.wrong();wrongFx={x,y,t:performance.now()};{const cut=Math.min(20,score-levelStartScore);score-=cut;tally.wrong+=cut}left=Math.max(0,left-5);
-  msg("❌ 不是这里，-20分 -5秒");
+  msg(T("❌ Not here, -20 pts -5s","❌ 不是这里，-20分 -5秒"));
   cv.classList.remove("shake");void cv.offsetWidth;cv.classList.add("shake");
   hud();if(left<=0)endLevel(false)}}
 ca.addEventListener("click",e=>click(ca,e));cb.addEventListener("click",e=>click(cb,e));
 $("hint").onclick=()=>{if(locked||!started)return;const i=LEVELS[li].diffs.findIndex((d,j)=>!found.has(j));
  if(i<0)return;{const cost=challenge?60:30,cut=Math.min(cost,score-levelStartScore);score-=cut;tally.hint+=cut}hints++;
  const now=performance.now();hintFx={i,started:now,until:now+2200,blinks:0}; // 带过期+闪烁计数，draw 统一绘制
- sfx.hint();msg("💡 看右图闪烁的圈");hud()};
+ sfx.hint();msg(T("💡 Watch the blinking ring on the right","💡 看右图闪烁的圈"));hud()};
 $("restart").onclick=()=>retryLevel();
 $("ovBtn").onclick=()=>{$("ov").style.display="none";
  if(lastWin){if(li===LEVELS.length-1){li=0;score=0}else li++;transition(()=>startLevel())}
  else retryLevel()};
-$("levelSel").onchange=e=>{started=true;$("titleScreen").style.display="none";li=+e.target.value;score=0;startLevel();msg("🎯 自由选关："+LEVELS[li].name)};
+$("levelSel").onchange=e=>{started=true;$("titleScreen").style.display="none";li=+e.target.value;score=0;startLevel();msg(T("🎯 Level: ","🎯 自由选关：")+levelName(li))};
 $("challenge").onclick=()=>{challenge=!challenge;$("challenge").setAttribute("aria-pressed",challenge);
- $("hint").textContent=challenge?"💡 提示 (-60分)":"💡 提示 (-30分)";score=0;startLevel();
- msg(challenge?"⚔️ 挑战模式：时间60%、连击奖励翻倍、提示-60":"普通模式")};
+ $("hint").textContent=challenge?T("💡 Hint (-60)","💡 提示 (-60分)"):T("💡 Hint (-30)","💡 提示 (-30分)");score=0;startLevel();
+ msg(challenge?T("⚔️ Challenge: 60% time, double combo, hint -60","⚔️ 挑战模式：时间60%、连击奖励翻倍、提示-60"):T("Normal mode","普通模式"))};
 $("magnify").onclick=()=>{magOn=!magOn;mag=null;
- $("magnify").setAttribute("aria-pressed",magOn);msg(magOn?"🔍 放大镜开：移动到图上查看":"🔍 放大镜关")};
+ $("magnify").setAttribute("aria-pressed",magOn);msg(magOn?T("🔍 Magnifier on: hover the scroll","🔍 放大镜开：移动到图上查看"):T("🔍 Magnifier off","🔍 放大镜关"))};
 $("blink").onclick=()=>{blinkOn=!blinkOn;$("blink").setAttribute("aria-pressed",blinkOn);
- sfx.click();msg(blinkOn?"✨ 闪烁对比开：原卷上闪现异卷，差异会跳动":"✨ 闪烁对比关")};
-$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 音效":"🔇 静音";
+ sfx.click();msg(blinkOn?T("✨ Blink compare on: differences flicker","✨ 闪烁对比开：原卷上闪现异卷，差异会跳动"):T("✨ Blink compare off","✨ 闪烁对比关"))};
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?T("🔊 Sound","🔊 音效"):T("🔇 Muted","🔇 静音");
  $("sound").setAttribute("aria-pressed",soundOn);if(soundOn)sfx.hint()};
 [[ca,"a"],[cb,"b"]].forEach(([cv,side])=>{
  cv.addEventListener("pointermove",e=>{if(!magOn)return;const r=cv.getBoundingClientRect();
@@ -671,9 +677,37 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").style.displ
  else if(started&&!locked){const k=e.key.toLowerCase();
   if(k==="h")$("hint").click();else if(k==="m")$("magnify").click();else if(k==="b")$("blink").click()}});
 (function loop(ts){animT=ts/1000;drawFx(ca,baseA,"a");drawFx(cb,baseB,"b");requestAnimationFrame(loop)})(0);
+/* Language toggle: English default, Chinese preserved */
+function applyLang(){const en=lang==="en";document.documentElement.lang=en?"en":"zh-CN";
+ document.title=en?"Ink Scroll — Spot the Difference":"水墨找不同 · 江湖寻异图";
+ document.querySelector(".titleCard h1").textContent=en?"Ink Scroll":"水墨找不同";
+ document.querySelector("header h1").textContent=en?"Ink Scroll":"水墨找不同";
+ document.querySelector(".sub").textContent=en?"SPOT THE DIFFERENCE · Tap what changed between the twin scrolls · Wrong taps cost points & time":"江湖寻异图 · SPOT THE DIFFERENCE · 点出两幅画卷不一样的地方 · 点错扣分扣时";
+ const desc=document.querySelector(".titleCard p[style*='letter-spacing:.18em']");
+ if(desc)desc.innerHTML=en?"Jiangnan Garden · South Sea Harbor · Chang'an Night Market · Dragon Palace · Snowy Cabin · Dunhuang Mogao Caves · Suzhou Garden Night · West Lake<br>8 ink scrolls · 57 differences · combos, achievements & challenge mode":"江南园林 · 南海渔港 · 长安夜市 · 东海龙宫 · 雪山小筑 · 敦煌莫高窟 · 苏州园林夜 · 西湖断桥<br>八幅画卷 · 五十七处异同 · 连珠、成就、挑战模式";
+ const hw=document.querySelectorAll(".howto span");
+ const hwT=en?["👀 Twin scrolls","🔍 Magnifier · Blink compare","🔥 Combo bonus","🏆 Clear all 8 scrolls"]:["👀 双卷对照","🔍 放大镜 · 闪烁对比","🔥 连击加分","🏆 八卷通关"];
+ hw.forEach((el,i)=>el.textContent=hwT[i]);
+ $("playBtn").textContent=en?"Unroll the Scroll":"展开画卷";
+ $("dailyNote").textContent=en?"Today first scroll is set by the date — a new game every day":"今日首关由日期决定，每日一新局";
+ $("hint").textContent=challenge?T("💡 Hint (-60)","💡 提示 (-60分)"):T("💡 Hint (-30)","💡 提示 (-30分)");
+ $("magnify").textContent=en?"🔍 Magnifier":"🔍 放大镜";
+ $("blink").textContent=en?"✨ Blink Compare":"✨ 闪烁对比";
+ $("sound").textContent=soundOn?T("🔊 Sound","🔊 音效"):T("🔇 Muted","🔇 静音");
+ $("restart").textContent=en?"↺ Restart":"↺ 重开本关";
+ $("challenge").textContent=en?"⚔️ Challenge":"⚔️ 挑战模式";
+ $("panelA").textContent=en?"ORIGINAL":"原 卷 · ORIGINAL";
+ $("panelB").textContent=en?"SPOT THE DIFFERENCE":"异 卷 · SPOT THE DIFFERENCE";
+ $("foot").textContent=en?"8 ink scrolls · Jiangnan Garden / South Sea Harbor / Chang'an Night Market / Dragon Palace / Snowy Cabin / Dunhuang Mogao Caves / Suzhou Garden Night / West Lake · 57 differences · rising difficulty":"八幅画卷 · 江南园林 / 南海渔港 / 长安夜市 / 东海龙宫 / 雪山小筑 / 敦煌莫高窟 / 苏州园林夜 / 西湖断桥 · 五十七处异同 · 难度递增";
+ [...$("levelSel").options].forEach((o,i)=>o.textContent=en?`Level ${i+1} ${LEVEL_EN[i]}`:`第${i+1}关 ${LEVELS[i].name.replace(/^\S+\s/,"")}`);
+ $("langBtn").textContent=en?"中文":"EN";$("langBtn2").textContent=en?"中文":"EN";
+ renderDaily();renderAch();hud()}
+$("langBtn").onclick=$("langBtn2").onclick=()=>{lang=lang==="en"?"zh":"en";applyLang();msg(T("Language: English","语言：中文"))};
+
+applyLang();
 startLevel();
 // 供自动化测试的状态出口（不影响游玩）
 window.__STD={LEVELS,hitTest,pick,startLevel,retryLevel,endLevel,
- get state(){return{li,score,levelStartScore,found:found.size,left,locked,combo,hints,clicks,tally:{...tally},challenge,DPR,hintFx,blinkOn,started}},
+ get state(){return{lang,li,score,levelStartScore,found:found.size,left,locked,combo,hints,clicks,tally:{...tally},challenge,DPR,hintFx,blinkOn,started}},
  setLevel(n,s){li=n;score=s||0;startLevel()}};
 </script></body></html>
