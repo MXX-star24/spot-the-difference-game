@@ -676,6 +676,31 @@ window.SceneDetail = (function () {
       c.fillStyle = ((x / 26) | 0) % 2 ? "rgba(46,111,115,.4)" : "rgba(199,62,46,.36)";
       c.beginPath(); c.ellipse(x, H - 18, 11, 5.4, 0, 3.14, 6.29); c.fill(); }
   }
+
+  /* ===== 清晰终饰: 提亮去浊/墨线提神/朱青点睛(两图共用, 差异在其上) ===== */
+  function clarityFinale(c, li, W, H) {
+    // 宣纸提亮: 压掉褐浊, 让主体与标记跳出(封面关更强)
+    c.fillStyle = li === 5 ? "rgba(255,248,228,.13)" : "rgba(255,248,228,.08)";
+    c.fillRect(14, 14, W - 28, H - 28);
+    // 内框墨线双勾: 工笔收边, 缩略图轮廓清晰
+    c.strokeStyle = "rgba(58,40,22,.55)"; c.lineWidth = 2; c.strokeRect(14, 14, W - 28, H - 28);
+    c.strokeStyle = "rgba(217,164,65,.65)"; c.lineWidth = 1; c.strokeRect(18, 18, W - 36, H - 36);
+    // 朱青点睛: 四边小菱点交替, 色彩记忆点
+    for (let x = 40; x < W - 30; x += 34) {
+      const col = ((x / 34) | 0) % 2 ? "rgba(46,111,115,.8)" : "rgba(199,62,46,.8)";
+      [[x, 14], [x, H - 14]].forEach(([px, py]) => { c.fillStyle = col; c.beginPath();
+        c.moveTo(px, py - 4); c.lineTo(px + 4, py); c.lineTo(px, py + 4); c.lineTo(px - 4, py);
+        c.closePath(); c.fill(); }); }
+    if (li !== 5) return;
+    // 封面: 佛龛墨线提神弧(对齐龛阵) + 中央龛金环双勾
+    c.strokeStyle = "rgba(74,52,32,.34)"; c.lineWidth = 1.4;
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 6; q++) {
+      c.beginPath(); c.arc(84 + q * 72, 100 + r * 64, 25, 3.35, 6.05); c.stroke(); }
+    c.strokeStyle = "rgba(255,226,160,.75)"; c.lineWidth = 2.4;
+    c.beginPath(); c.arc(260, 178, 56, 0, 7); c.stroke();
+    c.strokeStyle = "rgba(164,58,44,.55)"; c.lineWidth = 1.4;
+    c.beginPath(); c.arc(260, 178, 61, 0, 7); c.stroke();
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
@@ -685,5 +710,5 @@ window.SceneDetail = (function () {
     atmoFront(c, levelIndex, W, H);
     masterGrade(c, levelIndex, W, H);
     densePattern(c, W, H);
-    top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); sprintFinale(c, levelIndex, W, H); } };
+    top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); sprintFinale(c, levelIndex, W, H); clarityFinale(c, levelIndex, W, H); } };
 })();
