@@ -481,12 +481,91 @@ window.SceneDetail = (function () {
       ellipse(c, 22 + rnd(li * 503 + i * 3) * (W - 44), H - 18 - rnd(li * 503 + i * 3 + 1) * 54,
         2.4 + rnd(i) * 3.6, 1.5 + rnd(i + li) * 1.6, i % 3 ? p[4] + ".28)" : "rgba(232,168,192,.5)");
   }
+  /* ===== 大师调色层: 全关统一光色/工笔勾线/框景, 封面关再加密 ===== */
+  function masterGrade(c, li, W, H) {
+    const p = PAL[li] || PAL[0];
+    // 顶部天光洗 + 底部地气反射: 统一色温, 画面有空气感
+    let g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, p[0] + ".16)"); g.addColorStop(.42, p[0] + "0)");
+    g.addColorStop(.78, p[4] + "0)"); g.addColorStop(1, p[4] + ".15)");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // 斜射光束: 两道柔光从左上洒入(古典卷轴光感)
+    c.save(); c.globalCompositeOperation = "overlay";
+    [[-40, 150, .20], [90, 90, .13]].forEach(([x, w, a]) => {
+      const lg = c.createLinearGradient(x, 0, x + w + 190, H);
+      lg.addColorStop(0, "rgba(255,240,205," + a + ")"); lg.addColorStop(1, "rgba(255,240,205,0)");
+      c.fillStyle = lg; c.beginPath();
+      c.moveTo(x, 0); c.lineTo(x + w, 0); c.lineTo(x + w + 210, H); c.lineTo(x + 190, H);
+      c.closePath(); c.fill(); });
+    c.restore();
+    // 工笔勾线: 中景轮廓细线群(山石/水纹/屋檐的勾勒感, 低对比)
+    c.lineCap = "round";
+    for (let i = 0; i < 64; i++) {
+      const x = 26 + rnd(li * 613 + i * 3) * (W - 52), y = 120 + rnd(li * 613 + i * 3 + 1) * (H - 170);
+      const len = 16 + rnd(i * 3 + li) * 34;
+      c.strokeStyle = p[4] + (.10 + rnd(i + li) * .12) + ")"; c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(x, y);
+      c.quadraticCurveTo(x + len * .5, y - 5 - rnd(i) * 7, x + len, y - rnd(i * 7) * 4); c.stroke(); }
+    // 四角古典角花: 回纹+莲瓣, 框住构图
+    [[16, 16, 1, 1], [W - 30, 16, -1, 1], [16, H - 30, 1, -1], [W - 30, H - 30, -1, -1]]
+      .forEach(([x, y, fx, fy]) => {
+        huiwen(c, x, y, .8, "rgba(176,125,60,.55)");
+        for (let i = 0; i < 3; i++) {
+          c.fillStyle = i % 2 ? "rgba(46,111,115,.5)" : "rgba(199,62,46,.5)";
+          c.beginPath();
+          c.ellipse(x + fx * (18 + i * 9), y + fy * (6 + i * 3), 6, 3, fx * fy * .6, 0, 7); c.fill(); } });
+    // 内框双线: 画心装裱感
+    c.strokeStyle = "rgba(106,74,42,.4)"; c.lineWidth = 2; c.strokeRect(7, 7, W - 14, H - 14);
+    c.strokeStyle = "rgba(217,164,65,.35)"; c.lineWidth = 1; c.strokeRect(12, 12, W - 24, H - 24);
+  }
+  function dunhuangMaster(c, W, H) { // 封面关大师级: 壁画边带/崖壁裂纹/金箔框/前景岩块
+    // 上下壁画装饰边带: 菱格+莲瓣连续纹(莫高窟边饰)
+    [64, 246].forEach(y => {
+      for (let i = 0; i < 18; i++) { const x = 48 + i * 24;
+        c.fillStyle = i % 2 ? "rgba(46,111,115,.8)" : "rgba(176,58,46,.8)";
+        c.beginPath(); c.moveTo(x, y - 6); c.lineTo(x + 8, y); c.lineTo(x, y + 6); c.lineTo(x - 8, y);
+        c.closePath(); c.fill();
+        ellipse(c, x + 12, y, 3.4, 2.2, "rgba(232,196,118,.9)"); } });
+    // 崖壁风化裂纹 + 岩层阴影块
+    c.strokeStyle = "rgba(80,54,28,.4)"; c.lineWidth = 1.4; c.lineCap = "round";
+    for (let i = 0; i < 22; i++) {
+      let x = 52 + rnd(i * 11 + 5) * 416, y = 74 + rnd(i * 11 + 6) * 170;
+      c.beginPath(); c.moveTo(x, y);
+      for (let j = 0; j < 4; j++) { x += (rnd(i + j * 3) - .5) * 26; y += 9 + rnd(i + j) * 12; c.lineTo(x, y); }
+      c.stroke(); }
+    for (let i = 0; i < 16; i++)
+      ellipse(c, 56 + rnd(i * 13 + 2) * 408, 84 + rnd(i * 13 + 3) * 168,
+        16 + rnd(i) * 26, 6 + rnd(i * 3) * 8, "rgba(90,64,36,.13)");
+    // 佛龛描金光圈再加密: 每龛双环
+    for (let r = 0; r < 3; r++) for (let q = 0; q < 6; q++) {
+      const x = 84 + q * 72, y = 100 + r * 64;
+      c.strokeStyle = "rgba(255,226,160,.5)"; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(x, y, 19, 0, 7); c.stroke();
+      c.strokeStyle = "rgba(217,164,65,.35)";
+      c.beginPath(); c.arc(x, y, 24, 0, 7); c.stroke(); }
+    // 前景岩块+枯草: 近景压角, 层次拉开
+    [[30, 366, 1], [490, 368, -1]].forEach(([x, y, dir]) => {
+      c.fillStyle = "rgba(96,66,36,.88)"; c.beginPath();
+      c.moveTo(x - 34 * dir, y + 14); c.lineTo(x - 12 * dir, y - 18); c.lineTo(x + 18 * dir, y - 10);
+      c.lineTo(x + 34 * dir, y + 14); c.closePath(); c.fill();
+      c.fillStyle = "rgba(217,164,65,.5)"; c.beginPath();
+      c.moveTo(x - 12 * dir, y - 18); c.lineTo(x + 18 * dir, y - 10); c.lineTo(x + 6 * dir, y + 2);
+      c.lineTo(x - 16 * dir, y - 4); c.closePath(); c.fill();
+      c.strokeStyle = "rgba(150,108,58,.9)"; c.lineWidth = 2;
+      for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(x + (i - 3) * 7 * dir, y - 8);
+        c.quadraticCurveTo(x + (i - 3) * 9 * dir, y - 26, x + (i - 2) * 11 * dir, y - 34 - rnd(i) * 10); c.stroke(); } });
+    // 沙面金粉闪点
+    for (let i = 0; i < 90; i++)
+      ellipse(c, 18 + rnd(i * 17 + 4) * (W - 36), 296 + rnd(i * 17 + 5) * 76,
+        1.6, 1.1, "rgba(255,236,180," + (.35 + rnd(i) * .45) + ")");
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
     if (painters[levelIndex]) painters[levelIndex](c, W, H);
-    if (levelIndex === 5) dunhuangExtra(c, W, H);
+    if (levelIndex === 5) { dunhuangExtra(c, W, H); dunhuangMaster(c, W, H); }
     extraDensity(c, levelIndex, W, H);
     atmoFront(c, levelIndex, W, H);
+    masterGrade(c, levelIndex, W, H);
     densePattern(c, W, H); } };
 })();
