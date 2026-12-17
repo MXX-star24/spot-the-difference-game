@@ -41,6 +41,18 @@ window.SceneDetail = (function () {
   function huiwen(c, x, y, s, col) { c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath();
     c.moveTo(x, y + 14 * s); c.lineTo(x, y); c.lineTo(x + 14 * s, y); c.lineTo(x + 14 * s, y + 10 * s);
     c.lineTo(x + 5 * s, y + 10 * s); c.lineTo(x + 5 * s, y + 5 * s); c.lineTo(x + 10 * s, y + 5 * s); c.stroke(); }
+  // 敦煌飞天飘带：长 S 形飘带 + 分叉燕尾，石青/赭石/朱红（两图共用，差异前绘制）
+  function feitianRibbon(c, x, y, len, col, flip) { const f = flip ? -1 : 1;
+    c.fillStyle = col; c.beginPath();
+    c.moveTo(x, y);
+    c.bezierCurveTo(x + len * .3 * f, y - 34, x + len * .55 * f, y + 30, x + len * f, y - 16);
+    c.lineTo(x + (len - 16) * f, y + 2); c.lineTo(x + len * f, y + 12);
+    c.bezierCurveTo(x + len * .55 * f, y + 44, x + len * .3 * f, y - 16, x, y + 15);
+    c.closePath(); c.fill();
+    c.strokeStyle = "rgba(246,239,221,.75)"; c.lineWidth = 1.8; c.beginPath();
+    c.moveTo(x + 6 * f, y + 7);
+    c.bezierCurveTo(x + len * .3 * f, y - 22, x + len * .55 * f, y + 36, x + (len - 10) * f, y - 4);
+    c.stroke(); }
 
   function garden(c, W, H) {
     // 石板小路 + 木栅栏 + 蝴蝶 + 草丛花点
@@ -112,6 +124,10 @@ window.SceneDetail = (function () {
     c.quadraticCurveTo(366, 104, 312, 122); c.closePath(); c.fill();
     c.fillRect(330, 128, 72, 8);
     huiwen(c, 14, H - 30, 1, "rgba(240,192,96,.7)"); huiwen(c, W - 30, H - 30, 1, "rgba(240,192,96,.7)");
+    // 敦煌飞天飘带：夜市上空两条飘带（避月亮/星差异区，差异在其上绘制）
+    feitianRibbon(c, 18, 196, 168, "rgba(46,111,115,.82)", false);
+    feitianRibbon(c, 502, 222, 150, "rgba(192,138,62,.80)", true);
+    feitianRibbon(c, 24, 128, 112, "rgba(176,58,46,.72)", false);
   }
   function undersea(c, W, H) {
     // 珊瑚丛 + 岩石 + 沙纹（避开差异热区边缘绘制）
