@@ -601,6 +601,45 @@ window.SceneDetail = (function () {
       c.fillStyle = "rgba(95,150,110,.06)"; c.fillRect(38, 130, 444, 64);
       c.fillStyle = "rgba(199,62,46,.05)"; c.fillRect(38, 194, 444, 66); }
   }
+  /* ===== 封面终饰: 千佛/藻井/供养人/驼队(两图共用, 差异在其上) ===== */
+  function coverFinale(c, li, W, H) {
+    if (li !== 5) { // 全关微光尘: 统一精致感
+      for (let i = 0; i < 46; i++) ellipse(c, 18 + rnd(i * 3 + li) * (W - 36),
+        16 + rnd(i * 7 + li) * (H - 32), 1.1, 1.1, "rgba(255,240,200,.28)"); return; }
+    // 两侧千佛点阵壁: 小龛圆光密排, 莫高窟标志
+    [30, W - 30].forEach(x0 => { for (let r = 0; r < 9; r++) for (let k = 0; k < 2; k++) {
+      const x = x0 + (k - .5) * 15, y = 74 + r * 27;
+      c.strokeStyle = "rgba(217,164,65,.55)"; c.lineWidth = 1;
+      c.beginPath(); c.arc(x, y, 6.4, 0, 7); c.stroke();
+      ellipse(c, x, y - 1.6, 2.1, 2.5, "rgba(255,236,190,.8)");
+      ellipse(c, x, y + 3.4, 3.2, 2.2, r % 2 ? "rgba(46,111,115,.75)" : "rgba(199,62,46,.7)"); } });
+    // 顶部藻井莲环: 同心莲瓣三环
+    for (let ring = 0; ring < 3; ring++) { const R = 44 - ring * 13, n = 16 - ring * 3;
+      for (let i = 0; i < n; i++) { const a = i / n * 6.283;
+        c.fillStyle = ["rgba(199,62,46,.5)", "rgba(46,111,115,.5)", "rgba(217,164,65,.65)"][ring];
+        c.beginPath(); c.ellipse(260 + Math.cos(a) * R, 42 + Math.sin(a) * R * .42,
+          6.5 - ring, 3 - ring * .5, a, 0, 7); c.fill(); } }
+    ellipse(c, 260, 42, 7, 4.6, "rgba(255,243,207,.95)");
+    // 崖脚供养人小影一列: 壁画人物剪影
+    for (let i = 0; i < 7; i++) { const x = 92 + i * 56, y = 292 + (i % 2) * 4;
+      ellipse(c, x, y - 13, 3.4, 4, "rgba(74,52,32,.75)");
+      c.fillStyle = i % 2 ? "rgba(46,111,115,.62)" : "rgba(164,58,44,.62)";
+      c.beginPath(); c.moveTo(x - 5, y + 8); c.quadraticCurveTo(x, y - 10, x + 5, y + 8);
+      c.closePath(); c.fill(); line(c, x + 4, y - 6, x + 10, y - 12, "rgba(74,52,32,.6)", 1.6); }
+    // 丝路驼队远影 + 金尘
+    for (let i = 0; i < 4; i++) { const x = 356 + i * 34, y = 330 - i * 3, s = .62 - i * .07;
+      c.fillStyle = "rgba(90,62,36,.55)";
+      c.beginPath(); c.ellipse(x, y, 13 * s + 4, 6 * s + 2, 0, 0, 7); c.fill();
+      ellipse(c, x - 4, y - 7 * s, 5 * s + 1.6, 4 * s + 1.2, "rgba(90,62,36,.55)");
+      line(c, x + 12 * s, y - 2, x + 17 * s, y - 11 * s, "rgba(90,62,36,.55)", 2.4);
+      [-8, 7].forEach(dx => line(c, x + dx * s, y + 4, x + dx * s, y + 13 * s, "rgba(90,62,36,.5)", 1.8)); }
+    for (let i = 0; i < 130; i++) ellipse(c, 16 + rnd(i * 11) * (W - 32),
+      14 + rnd(i * 13) * (H - 28), 1.2, 1.2, "rgba(255,238,190," + (.18 + rnd(i) * .4) + ")");
+    // 底部卷轴题签带: 朱红小印+金字点
+    c.fillStyle = "rgba(164,58,44,.88)"; c.fillRect(W - 58, H - 34, 22, 22);
+    c.fillStyle = "rgba(255,243,207,.95)"; c.font = "bold 13px serif";
+    c.textAlign = "center"; c.fillText("敦", W - 47, H - 18);
+  }
   const painters = [garden, beach, city, undersea, snow, dunhuang, suzhouNight, westLake];
   return { draw(c, levelIndex, W, H) {
     atmoBack(c, levelIndex, W, H);
@@ -610,5 +649,5 @@ window.SceneDetail = (function () {
     atmoFront(c, levelIndex, W, H);
     masterGrade(c, levelIndex, W, H);
     densePattern(c, W, H);
-    top50Polish(c, levelIndex, W, H); } };
+    top50Polish(c, levelIndex, W, H); coverFinale(c, levelIndex, W, H); } };
 })();
