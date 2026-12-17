@@ -31,6 +31,12 @@ footer{text-align:center;opacity:.7;padding:0 12px 22px;font-size:13px}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .pill.combo{background:linear-gradient(90deg,#ff8c42,#ef476f);transform:scale(1.06)}
+.pill.remain{background:linear-gradient(90deg,#06d6a0,#118ab2);font-size:17px;box-shadow:0 4px 16px #06d6a066}
+.pill.danger{background:linear-gradient(90deg,#e63946,#ef476f);animation:dangerPulse .5s infinite alternate}
+@keyframes dangerPulse{from{transform:scale(1)}to{transform:scale(1.14)}}
+#timeBarWrap{height:8px;background:rgba(255,255,255,.18);border-radius:99px;max-width:700px;margin:0 auto 8px;overflow:hidden}
+#timeBar{height:100%;width:100%;background:linear-gradient(90deg,#ffd166,#ff8c42);transition:width 1s linear}
+#timeBar.low{background:linear-gradient(90deg,#e63946,#ef476f)}
 .pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.18)}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;text-align:left}
 .stats div{background:#f3f5ff;border-radius:12px;padding:9px 12px}.stats b{display:block;font-size:19px}
@@ -41,7 +47,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:
 <div id="trans"></div><div id="toast"></div>
 <header><h1>🔍 Spot the Difference</h1><p class="sub">找不同大挑战 · 点击任意一张图里不一样的地方 · 点错扣分扣时间 · 开放大镜后移动鼠标/手指查看细节</p></header>
 <div class="bar">
-<span class="pill" id="level">关卡 1/5</span><span class="pill" id="found">找到 0/5</span>
+<span class="pill" id="level">关卡 1/5</span><span class="pill" id="diffLabel">难度 ★☆☆☆☆ 入门</span><span class="pill" id="found">找到 0/5</span><span class="pill remain" id="remain">🎯 还剩 5 处</span>
 <span class="pill" id="time">⏱ 90s</span><span class="pill" id="score">⭐ 0</span>
 <button id="hint">💡 提示 (-30分)</button><span class="pill" id="combo" aria-label="连击">🔥 连击 ×0</span>
 <button class="ghost toggle" id="magnify" aria-pressed="false">🔍 放大镜</button>
@@ -50,6 +56,7 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:
 <option value="0">第1关 花园</option><option value="1">第2关 海滩</option><option value="2">第3关 夜空</option><option value="3">第4关 海底</option><option value="4">第5关 雪山</option></select>
 <button class="ghost toggle" id="challenge" aria-pressed="false">⚔️ 挑战模式</button>
 </div>
+<div id="timeBarWrap" aria-hidden="true"><div id="timeBar"></div></div>
 <div class="progress" role="progressbar" aria-label="本关进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><div id="fill"></div></div>
 <div class="wrap">
 <div class="panel"><h3>原图</h3><canvas id="a" width="520" height="380" tabindex="0" role="img" aria-label="原图。可用方向键移动准星，回车确认。"></canvas></div>
@@ -57,6 +64,8 @@ button:focus-visible,canvas:focus-visible{outline:3px solid #fff;outline-offset:
 </div><div id="msg" aria-live="polite">开始吧！</div>
 <footer>5 关 · 花园 / 海滩 / 夜空城市 / 海底世界 / 雪山小屋 · 难度递增</footer>
 <div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle"><div class="card"><h2 id="ovTitle"></h2><div class="stars" id="ovStars"></div><p id="ovText"></p><div class="stats" id="ovStats"></div><button id="ovBtn">继续</button></div></div>
+<script src="src/scene-detail.js"></script>
+<script src="src/difficulty.js"></script>
 <script>
 "use strict";
 const W=520,H=380;
@@ -181,8 +190,9 @@ function detail(c){const vg=c.createRadialGradient(W/2,H/2,180,W/2,H/2,420);vg.a
  if(li===1){c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=3;for(let i=0;i<7;i++){c.beginPath();c.arc(35+i*76,278+(i%2)*9,30,Math.PI*1.08,Math.PI*1.92);c.stroke()}}}
 function renderBase(){ // 常驻层：仅开局/找到时调用
  [[baseA,"a"],[baseB,"b"]].forEach(([cv,side])=>{const c=ctxD(cv),L=LEVELS[li];
-  c.clearRect(0,0,W,H);L.bg(c);L.diffs.forEach(d=>d.draw(c,d,side));detail(c);
+  c.clearRect(0,0,W,H);L.bg(c);window.SceneDetail.draw(c,li,W,H);L.diffs.forEach(d=>d.draw(c,d,side));detail(c);
   L.diffs.forEach((d,i)=>{if(!found.has(i))return;
+   c.strokeStyle="rgba(255,255,255,.9)";c.lineWidth=9;c.beginPath();c.ellipse(d.x,d.y,d.w/2+6,d.h/2+6,0,0,7);c.stroke();
    c.strokeStyle="#06d6a0";c.lineWidth=5;c.beginPath();c.ellipse(d.x,d.y,d.w/2+6,d.h/2+6,0,0,7);c.stroke();
    circle(c,d.x+d.w/2,d.y-d.h/2,13,"#06d6a0",false);
    c.fillStyle="#fff";c.font="bold 15px sans-serif";c.textAlign="center";c.fillText("✓",d.x+d.w/2,d.y-d.h/2+5)})})}
@@ -195,6 +205,11 @@ function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
   const pulse=reduced?1:1+Math.sin(now/140)*.08;
   c.strokeStyle="#ffd166";c.lineWidth=5;c.setLineDash([9,7]);c.lineDashOffset=reduced?0:-now/30;
   c.beginPath();c.ellipse(d.x,d.y,(d.w/2+10)*pulse,(d.h/2+10)*pulse,0,0,7);c.stroke();c.setLineDash([])}}}
+ // 已找到标记呼吸脉冲（爽感 + 截图里标记醒目）
+ if(!reduced){const pulse=1+Math.sin(now/300)*.05;
+  LEVELS[li].diffs.forEach((d,i)=>{if(!found.has(i))return;
+   c.strokeStyle="rgba(6,214,160,.55)";c.lineWidth=3;
+   c.beginPath();c.ellipse(d.x,d.y,(d.w/2+13)*pulse,(d.h/2+13)*pulse,0,0,7);c.stroke()})}
  ripples=ripples.filter(r=>now-r.t<650);
  ripples.forEach(r=>{const k=(now-r.t)/650;c.strokeStyle=r.col;c.globalAlpha=1-k;c.lineWidth=4;c.beginPath();c.arc(r.x,r.y,8+k*42,0,7);c.stroke();c.globalAlpha=1});
  confetti=confetti.filter(p=>now-p.t<1800);
@@ -215,10 +230,14 @@ function drawFx(cv,base,side){const c=ctxD(cv),now=performance.now();
   c.strokeStyle="#ffd166";c.lineWidth=7;c.lineCap="round";c.beginPath();c.moveTo(mag.x+R*.72,mag.y+R*.72);c.lineTo(mag.x+R*1.15,mag.y+R*1.15);c.stroke()}}
 function burst(x,y){if(reduced)return;const cols=["#ffd166","#06d6a0","#ef476f","#4cc9f0","#c77dff"];
  for(let i=0;i<34;i++)confetti.push({x,y,vx:(Math.random()-.5)*280,vy:-80-Math.random()*190,rot:Math.random()*7,col:cols[i%5],t:performance.now()})}
-function hud(){const L=LEVELS[li];
+function hud(){const L=LEVELS[li],totalTime=Math.round(L.time*(challenge?.6:1));
  $("level").textContent=`关卡 ${li+1}/${LEVELS.length} ${L.name}`;
- $("found").textContent=`找到 ${found.size}/${L.diffs.length}`;
- $("time").textContent=`⏱ ${left}s`;$("score").textContent=`⭐ ${score}`;
+ const df=window.Difficulty[li];$("diffLabel").textContent=`难度 ${df.stars} ${df.label}`;
+ $("found").textContent=`✓ 找到 ${found.size}/${L.diffs.length}`;
+ $("remain").textContent=found.size>=L.diffs.length?"🎉 全部找到！":`🎯 还剩 ${L.diffs.length-found.size} 处`;
+ $("time").textContent=`⏱ ${left}s`;$("time").classList.toggle("danger",left<=15&&!locked);
+ const tb=$("timeBar");tb.style.width=Math.max(0,left/totalTime*100)+"%";tb.classList.toggle("low",left<=15);
+ $("score").textContent=`⭐ ${score}`;
  $("fill").style.width=(found.size/L.diffs.length*100)+"%";
  $("prog").setAttribute("aria-valuenow",Math.round(found.size/L.diffs.length*100));
  const el=$("combo");el.textContent=`🔥 连击 ×${combo}`;el.classList.toggle("combo",combo>=2)}
@@ -245,7 +264,7 @@ function startLevel(){found=new Set();hints=0;combo=0;maxCombo=0;clicks=0;locked
  $("ov").style.display="none";renderBase();
  timer=setInterval(()=>{if(locked)return;left--;if(left<=5&&left>0)sfx.tick();hud(); // 只更新 HUD，不重绘
   if(left<=0){left=0;hud();endLevel(false)}},1000);
- msg(LEVELS[li].name+" — 找出 "+LEVELS[li].diffs.length+" 处不同！");hud()}
+ msg(LEVELS[li].name+" — 找出 "+LEVELS[li].diffs.length+" 处不同！"+window.Difficulty[li].note);hud()}
 function retryLevel(){score=levelStartScore;startLevel()} // 重开/超时：清零本关分数
 function endLevel(win){if(locked)return;locked=true;lastWin=win;clearInterval(timer);clearTimeout(comboTimer);combo=0;
  const L=LEVELS[li],bonus=win?left*5:0;if(win){score+=bonus;tally.time=bonus}
